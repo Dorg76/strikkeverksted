@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Strikkeverksted</title>
+<meta name="claude:search" content="A knitting pattern designer in Norwegian and English. Build a sweater or flat panel from a photo, repeating motifs, background patterns and borders stacked row by row, like an Icelandic or Selbu yoke. Shows the finished sweater, stitch charts, shaping for round yoke, raglan and set-in sleeves, yarn amounts, and saves a printable PDF. Red Nordic-sweater look. Also known as a Fair Isle, colourwork or strikkeoppskrift generator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1213);--ink:light-dark(#231516,#f6eceb);--soft:light-dark(#6b5556,#c4adad);--line:light-dark(#d9c9c8,#50393a);--field:light-dark(#f8eeec,#2b1c1d);--red:#a81e2b;--act:light-dark(#a81e2b,#ff9a98);--on:light-dark(#fff,#2a0b0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:24px max(16px,3vw) 0}
+header>*{max-width:1240px;margin-inline:auto}
+h1{font:700 clamp(32px,5vw,46px)/1.05 Besley,Georgia,serif;margin-block:0 6px}
+header p{margin-block:0 18px}
+#band{height:52px;max-width:none;margin-inline:calc(-1*max(16px,3vw));background-repeat:repeat-x;background-position:center;image-rendering:pixelated}
+main{max-width:1240px;margin:auto;padding:24px max(16px,3vw) 48px;display:grid;gap:24px;grid-template:"photo" "chart" "set"/minmax(0,1fr)}
+#photo{grid-area:photo}#chart{grid-area:chart}#set{grid-area:set}
+@media(min-width:680px){main{grid-template:"photo chart" auto "set chart" 1fr/minmax(250px,340px) minmax(0,1fr)}main:has(#photo[hidden]){grid-template:"set chart" 1fr/minmax(250px,340px) minmax(0,1fr)}}
+h2{font:700 20px/1.2 Besley,Georgia,serif;margin:0 0 10px}
+button,.btn,select,input[type=number]{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+button,.btn{font-weight:600;cursor:pointer}
+.main{background:var(--act);color:var(--on);border-color:var(--act)}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible,.btn:focus-within{outline:3px solid var(--act);outline-offset:2px}
+input[type=number],select{width:100%}
+input[type=range]{width:100%;height:32px;accent-color:var(--act);margin:0}
+label,legend{font-weight:600;font-size:15px}
+.f{display:grid;gap:4px;margin-bottom:14px}
+.f output{font-weight:400;color:var(--soft);float:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+small,.note{font-size:14px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{border:0;padding:0;margin:0 0 14px}
+.seg div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:4px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border:1px solid var(--line);cursor:pointer;padding:4px 8px;text-align:center}
+.seg label{border-left-width:0}.seg label:first-child,.seg label[hidden]+label{border-radius:8px 0 0 8px;border-left-width:1px}.seg label:last-child{border-radius:0 8px 8px 0}
+.seg input{position:absolute;opacity:0}
+.seg label:has(:checked){background:var(--act);color:var(--on)}
+.seg label:has(:focus-visible){outline:3px solid var(--act);outline-offset:2px}
+#stage{position:relative;overflow:hidden;border-radius:8px;margin-bottom:10px;line-height:0;touch-action:pan-y}
+#src{width:100%;height:auto;display:block}
+#crop{position:absolute;box-shadow:0 0 0 2000px #0008;outline:2px solid #fff;cursor:move;touch-action:none}
+#crop i{position:absolute;width:44px;height:44px;margin:-12px;touch-action:none}
+#crop i::after{content:"";position:absolute;inset:14px;background:#fff;border:2px solid var(--red);border-radius:50%}
+.drop #stage{outline:4px dashed var(--act)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#facts{font-size:17px;margin:0 0 12px}
+#facts b{font:700 22px/1.2 Besley,Georgia,serif}
+#wrap{overflow:auto;max-height:76vh;border:1px solid var(--line);border-radius:8px;background:#fff;margin-block:12px 6px}
+#cv{display:block;margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.bar .seg{margin:0;width:290px;max-width:100%}
+#steps{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:12px;max-width:70ch}.bar .seg div{margin:0}
+.zoom button{min-width:44px;padding:8px 12px}
+#yarn{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 20px}
+#yarn li{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.sw{position:relative;width:48px;height:48px;flex:none;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.sw canvas{width:100%;height:100%;display:block}
+.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sw:focus-within{outline:3px solid var(--act);outline-offset:2px}
+#yarn span{line-height:1.3}
+#msg{font-weight:600;margin:10px 0}#msg:empty{display:none}
+#tips{margin:12px 0;padding:12px 16px 12px 32px;background:var(--field);border-radius:8px}#tips:empty{display:none}
+.hd1{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+.lang{display:flex;border:0;padding:0;margin:0}.lang label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 14px;border:1px solid #fff;color:#fff;cursor:pointer}.lang label:first-child{border-radius:8px 0 0 8px}.lang label:last-child{border-radius:0 8px 8px 0;border-left:0}.lang input{position:absolute;opacity:0}.lang label:has(:checked){background:#fff;color:#a81e2b}.lang label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.lb,.ck{font-weight:600;font-size:15px}.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:20px;height:20px;accent-color:var(--act)}
+#bands{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}#bands li{border:1px solid var(--line);border-radius:8px;overflow:hidden}#bands li.open{border-color:var(--act);background:var(--field);padding-bottom:10px}#bands li>:not(.hd){margin-inline:10px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 40px 40px 40px}.hd button{border:0;border-radius:0;padding:4px;background:none}.hd button:disabled{cursor:default}
+.th{display:grid;gap:4px;text-align:left;padding:8px!important}.th canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:3px;display:block}.th span{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-block:6px 12px}.lib button{padding:4px;display:grid;place-items:center;font-size:14px;min-height:48px}.lib canvas{max-width:100%;image-rendering:pixelated}.lib [aria-pressed=true],.dots [aria-pressed=true]{outline:3px solid var(--act);outline-offset:1px}
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:300px}.dots button{min-height:40px;padding:0}
+.step{display:grid;grid-template-columns:1fr 44px 36px 44px;align-items:center;margin-bottom:10px}.step b{text-align:center}.step button{padding:0}
+.own{width:100%;max-width:300px;touch-action:none;cursor:crosshair;display:block;margin-bottom:12px}
+#box{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:300px}#box label{display:grid;text-align:center;font-size:13px;font-weight:400}#box input{width:100%;height:44px;padding:0;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+section h2.gap{margin-top:22px}
+</style>
+</head>
+<body>
+<header>
+<div class="hd1"><h1>Knitting workshop</h1><fieldset class="lang" aria-label="Language"><label data-dyn><input type="radio" name="lang" id="lNo" value="no">Norsk</label><label data-dyn><input type="radio" name="lang" id="lEn" value="en">English</label></fieldset></div>
+<p>Design a sweater or panel from pictures, borders and patterns, and get charts to print. Your pictures stay on this device.</p>
+<div id="band" aria-hidden="true"></div>
+</header>
+<main>
+<section id="photo" data-if="pic">
+<h2>Picture</h2>
+<div id="stage"><canvas id="src" role="img" aria-label="Your picture, with the crop area marked"></canvas>
+<div id="crop" tabindex="0" role="group" aria-label="Crop area. Arrow keys move it, shift and arrow keys resize it."><i data-c="nw" style="left:0;top:0;cursor:nwse-resize"></i><i data-c="ne" style="right:0;top:0;cursor:nesw-resize"></i><i data-c="sw" style="left:0;bottom:0;cursor:nesw-resize"></i><i data-c="se" style="right:0;bottom:0;cursor:nwse-resize"></i></div></div>
+<div class="row"><label class="btn main">Choose photo<input type="file" id="file" accept="image/*"></label><button id="square">Square</button><button id="full">Whole picture</button></div>
+<p class="note" id="hint" data-dyn></p>
+<p id="err" role="alert" class="note"></p>
+</section>
+
+<section id="chart">
+<p id="facts" aria-live="polite"></p>
+<div class="bar">
+<fieldset class="seg" aria-label="View"><div><label data-if="sw"><input type="radio" name="view" id="vSw" value="sweater">Sweater</label><label><input type="radio" name="view" id="vChart" value="chart">Chart</label><label><input type="radio" name="view" id="vKnit" value="knit">Knitted</label></div></fieldset>
+<div class="row zoom"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div>
+</div>
+<div id="pieceBox" class="f" style="margin:12px 0 0;max-width:260px" hidden><label for="piece">Part of the sweater</label><select id="piece"></select></div>
+<div id="wrap" tabindex="0" role="region" aria-label="Chart, scrollable"><canvas id="cv" role="img" aria-label="Knitting chart"></canvas></div>
+<p class="note" id="read" style="margin:0"></p>
+<ul id="tips" data-dyn></ul>
+<h2 class="gap">Yarn</h2>
+<ul id="yarn" data-dyn></ul>
+<p class="note">Tap a swatch to change it to a yarn you have. Lengths are rough estimates with 15% spare; buy extra.</p>
+<div id="shapeBox" hidden><h2 class="gap">Shaping</h2><ul id="steps" data-dyn></ul><p class="note">Calculated from your gauge and standard measurements. Check them against a sweater that fits before you cast on.</p></div>
+<div class="row"><button class="main" id="pdf">Save PDF to print</button><button id="png">Save as image</button></div>
+<p id="msg" role="status"></p>
+</section>
+
+<section id="set">
+<h2>Project</h2>
+<fieldset class="seg" aria-label="Project type"><div><label><input type="radio" name="make" id="mSw" value="sweater">Sweater</label><label><input type="radio" name="make" id="mPa" value="panel">Flat panel</label></div></fieldset>
+<fieldset class="seg"><legend>Start from</legend><div><label><input type="radio" name="pic" id="pYes" value="yes">Picture</label><label><input type="radio" name="pic" id="pNo" value="no">No picture</label></div></fieldset>
+<div data-if="sw"><div class="f"><label for="size">Size</label><select id="size"><option value="4 years">4 years</option><option value="8 years">8 years</option><option value="XS">XS</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></div><div class="f"><label for="chest">Finished chest (cm)</label><input type="number" id="chest" min="50" max="170" step="1" inputmode="decimal"></div><div class="two"><div class="f"><label for="bl">Hem to underarm (cm)</label><input type="number" id="bl" min="12" max="70" step="1" inputmode="decimal"></div><div class="f"><label for="sl">Sleeve to underarm (cm)</label><input type="number" id="sl" min="12" max="65" step="1" inputmode="decimal"></div></div><div class="f"><label for="shape">Shaping (felling)</label><select id="shape"><option value="yoke">Round yoke (rundfelling)</option><option value="rag">Raglan (raglanfelling)</option><option value="set">Set-in sleeves (ermehullsfelling)</option><option value="drop">Straight, no decreases (rett erme)</option></select></div><div class="f" data-if="dec"><label for="dec">Raglan decrease</label><select id="dec"><option value="pair">Paired, with 2 stitches between</option><option value="cdd">Centred double (dobbel felling)</option></select></div><div class="f"><label for="neck">Neck</label><select id="neck"><option value="round">Round neck</option><option value="v">V-neck</option><option value="high">High neck (høy hals)</option></select></div></div>
+<h2 class="gap">Pattern</h2>
+<fieldset class="seg three" data-if="pic"><legend>Use the picture as</legend><div><label><input type="radio" name="lay" id="lOne" value="one">One big</label><label><input type="radio" name="lay" id="lRow" value="row">A row</label><label><input type="radio" name="lay" id="lAll" value="all">All over</label></div></fieldset>
+<div class="f" data-if="mw"><label for="mw">Width of each picture (cm)</label><input type="number" id="mw" min="3" max="60" step="0.5" inputmode="decimal"></div><div class="f" data-if="rep"><label for="gap">Stitches between pictures</label><input type="number" id="gap" min="0" max="40" step="1" inputmode="decimal"></div><div class="f" data-if="cut"><label for="cut">Around the picture</label><select id="cut"><option value="auto">Remove the background</option><option value="oval">Cut out an oval</option><option value="keep">Keep the whole picture</option></select></div><div class="f"><label for="pat">Background pattern</label><select id="pat"><option value="none">None</option><option value="lice">Lice (lusekofte)</option><option value="stars">Snow stars</option><option value="hearts">Hearts</option><option value="diamonds">Diamonds</option><option value="zigzag">Zigzag</option><option value="checks">Checks</option><option value="stripes">Stripes</option></select></div><div class="f" data-if="yk"><label for="top">Yoke, up to the neck</label><select id="top"><option value="same">Background pattern all the way up</option><option value="border">Mixed borders</option><option value="stripes">Stripes</option><option value="plain">Plain</option></select></div><div class="f" data-if="py"><label for="py">Background pattern yarn</label><select id="py"><option value="pic">A yarn from the picture</option><option value="extra">An extra yarn</option></select></div><div id="pbBox" data-if="nopic" data-dyn></div>
+<fieldset class="seg"><legend>Borders, row by row</legend><div><label><input type="radio" name="bo" id="bOff" value="off">Off</label><label><input type="radio" name="bo" id="bOn" value="on">On</label></div></fieldset>
+<div data-if="bo"><div class="f" data-if="bp"><label for="bp">Where</label><select id="bp"><option value="top">Yoke or chest, up to the neck</option><option value="hem">Hem and cuffs</option><option value="both">Yoke, hem and cuffs</option><option value="full">The whole garment</option></select></div>
+<div class="f"><label for="sets">Load a ready-made set</label><select id="sets"><option value="">Choose…</option><option value="ice">Icelandic yoke</option><option value="selbu">Selbu roses</option><option value="wood">Spruce forest</option><option value="love">Hearts</option><option value="lines">Stripes</option></select></div>
+<p class="note">Tap a border to change it. The bottom one is knitted first.</p>
+<button type="button" id="addBand" style="width:100%">+ Add border on top</button>
+<ol id="bands" data-dyn></ol><p class="note" id="noBands" hidden>No borders yet. Add one, or load a ready-made set.</p>
+<label class="ck" data-if="loop"><input type="checkbox" id="loop">Repeat until the top</label></div>
+<div class="f" data-if="box"><span class="lb">Yarn box</span><div id="box" data-dyn></div></div>
+<h2 class="gap">Size and gauge</h2>
+<div data-if="panel"><div class="f"><label for="preset">Project</label><select id="preset"><option value="">Custom</option><option value="40">Cushion, 40 cm</option><option value="30">Motif, 30 cm</option><option value="80">Baby blanket, 80 cm</option><option value="20">Small motif, 20 cm</option></select></div>
+<div class="f"><label for="cm">Finished width (cm)</label><input type="number" id="cm" min="5" max="200" inputmode="decimal"></div><div class="f" data-if="hc"><label for="hc">Finished height (cm)</label><input type="number" id="hc" min="5" max="200" step="1" inputmode="decimal"></div></div>
+<div class="two f"><div><label for="sg">Stitches per 10 cm</label><input type="number" id="sg" min="6" max="50" step="0.5" inputmode="decimal"></div><div><label for="rg">Rows per 10 cm</label><input type="number" id="rg" min="6" max="70" step="0.5" inputmode="decimal"></div></div>
+<div data-if="pic"><h2 class="gap">Colours</h2>
+<div class="f"><label for="k">Number of yarns <output id="kO"></output></label><input type="range" id="k" min="2" max="8"></div>
+<div class="f"><label for="br">Brightness <output id="brO"></output></label><input type="range" id="br" min="-50" max="50"></div>
+<div class="f"><label for="ct">Contrast <output id="ctO"></output></label><input type="range" id="ct" min="-50" max="80"></div>
+<div class="f"><label for="tidy">Remove stray stitches</label><select id="tidy"><option value="1">Keep every stitch</option><option value="2">Lightly: single stitches</option><option value="4">Medium: patches under 4</option><option value="10">Strongly: patches under 10</option></select></div>
+</div><h2 class="gap">Knitting</h2>
+<fieldset class="seg"><legend>Technique</legend><div><label><input type="radio" name="tech" id="tInt" value="int">Intarsia</label><label><input type="radio" name="tech" id="tStr" value="str">Stranded</label></div></fieldset>
+<fieldset class="seg"><legend>Worked</legend><div><label><input type="radio" name="work" id="wFlat" value="flat">Flat</label><label><input type="radio" name="work" id="wRound" value="round">In the round</label></div></fieldset>
+<button id="reset">Reset settings</button>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),MAXS=400,MAXR=500;
+const DEF={lang:'no',pic:'yes',bo:'off',bp:'top',loop:false,bands:null,box:[],pb:2,make:'sweater',lay:'row',cut:'auto',mw:10,gap:4,hc:40,pat:'lice',top:'same',py:'pic',size:'M',chest:104,bl:41,sl:47,shape:'yoke',neck:'round',dec:'pair',cm:40,sg:22,rg:30,k:4,br:0,ct:10,tidy:4,tech:'str',work:'round'};
+const fresh=()=>JSON.parse(JSON.stringify(DEF)),tr=(en,no)=>S.lang==='no'?no:en;
+let S=fresh(),crop={x:0,y:0,w:1,h:1},R=null,zoom=1,view='sweater',piece=0,over={},sample=true;
+const src=$('src'),sx=src.getContext('2d',{willReadFrequently:true});
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+
+/* ---------- colour ---------- */
+const lin=Float64Array.from({length:256},(_,i)=>{const v=i/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+const gam=v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)));
+const toLab=(r,g,b)=>{const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+const toHex=([L,a,b])=>{const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+ return'#'+[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(v=>gam(v).toString(16).padStart(2,'0')).join('')};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const inkOn=h=>{const[r,g,b]=rgb(h).map(v=>lin[v]);return .2126*r+.7152*g+.0722*b>.2?'#000000':'#ffffff'};
+const dist=(L,i,c)=>(L[i]-c[0])**2+(L[i+1]-c[1])**2+(L[i+2]-c[2])**2;
+
+function kmeans(L,k){
+ const n=L.length/3,step=Math.max(1,Math.floor(n/5000)),ids=[];for(let i=0;i<n;i+=step)ids.push(i*3);
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;let best=null,bestE=1/0;
+ for(let t=0;t<5;t++){
+  const at=i=>[L[i],L[i+1],L[i+2]],C=[at(ids[Math.floor(rnd()*ids.length)])];
+  while(C.length<k){const d=ids.map(i=>Math.min(...C.map(c=>dist(L,i,c))));let r=rnd()*d.reduce((a,b)=>a+b,0),j=0;while(j<d.length-1&&(r-=d[j])>0)j++;C.push(at(ids[j]))}
+  let E=0;
+  for(let it=0;it<15;it++){const sum=C.map(()=>[0,0,0,0]);E=0;
+   for(const i of ids){let b=0,bd=1/0;C.forEach((c,j)=>{const d=dist(L,i,c);if(d<bd){bd=d;b=j}});E+=bd;const s=sum[b];s[0]+=L[i];s[1]+=L[i+1];s[2]+=L[i+2];s[3]++}
+   sum.forEach((s,j)=>{if(s[3])C[j]=[s[0]/s[3],s[1]/s[3],s[2]/s[3]]})}
+  if(E<bestE){bestE=E;best=C}}
+ const out=[];for(const c of best)if(!out.some(o=>dist(o,0,c)<.0009))out.push(c);
+ return out}
+
+/* connected patches of one colour */
+function patches(g,w,h){const id=new Int32Array(g.length).fill(-1),list=[];
+ for(let s=0;s<g.length;s++)if(id[s]<0){const p=[s];id[s]=list.length;
+  for(let q=0;q<p.length;q++){const i=p[q],x=i%w;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<g.length&&id[j]<0&&g[j]===g[i]){id[j]=list.length;p.push(j)}}
+  list.push(p)}
+ return list}
+function tidyUp(g,w,h,min){
+ for(let pass=0;pass<6;pass++){const small=patches(g,w,h).filter(p=>p.length<min).sort((a,b)=>a.length-b.length);if(!small.length)break;
+  for(const p of small){const c=g[p[0]],n={};for(const i of p){const x=i%w;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<g.length&&g[j]!==c)n[g[j]]=(n[g[j]]||0)+1}
+   const b=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];if(b!==undefined)for(const i of p)g[i]=+b}}}
+/* stranded: keep only the best two yarns in each row */
+function twoPerRow(g,w,h,L,P,force){const k=P.length;if(k<3)return;
+ for(let y=0;y<h;y++){let best=1/0,pa=0,pb=1;
+  for(let a=0;a<(force?1:k);a++)for(let b=a+1;b<k;b++){let e=0;for(let x=0;x<w&&e<best;x++){const i=(y*w+x)*3,c=g[y*w+x];e+=Math.min(dist(L,i,P[a]),dist(L,i,P[b]))+(c===a||c===b?0:.002)}if(e<best){best=e;pa=a;pb=b}}
+  for(let x=0;x<w;x++){const i=y*w+x;if(g[i]!==pa&&g[i]!==pb)g[i]=dist(L,i*3,P[pa])<=dist(L,i*3,P[pb])?pa:pb}}}
+
+/* ---------- picture to stitches ---------- */
+function raster(w,h){const q=4,c=mk(w*q,h*q),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';
+ x.drawImage(src,crop.x*src.width,crop.y*src.height,crop.w*src.width,crop.h*src.height,0,0,w*q,h*q);
+ const d=x.getImageData(0,0,w*q,h*q).data,cf=1+S.ct/100,adj=Uint8ClampedArray.from({length:256},(_,i)=>(i-128)*cf+128+S.br*1.5),L=new Float32Array(w*h*3),n=q*q;
+ for(let y=0;y<h;y++)for(let X=0;X<w;X++){let r=0,g=0,b=0;for(let j=0;j<q;j++)for(let i=0;i<q;i++){const o=((y*q+j)*w*q+X*q+i)*4;r+=lin[adj[d[o]]];g+=lin[adj[d[o+1]]];b+=lin[adj[d[o+2]]]}
+  L.set(toLab(r/n,g/n,b/n),(y*w+X)*3)}
+ return L}
+const near=(L,i,P)=>{let b=0,bd=1/0;P.forEach((p,j)=>{const e=dist(L,i*3,p);if(e<bd){bd=e;b=j}});return b};
+const mean=(L,ids)=>{const s=[0,0,0];for(const i of ids)for(let j=0;j<3;j++)s[j]+=L[i*3+j];return s.map(v=>v/ids.length)};
+const edge=(w,h)=>{const o=[];for(let x=0;x<w;x++)o.push(x,(h-1)*w+x);for(let y=1;y<h-1;y++)o.push(y*w,y*w+w-1);return o};
+/* 1 = background. Auto: colours common along the edge, flooded inwards */
+function backMask(L,w,h){const M=new Uint8Array(w*h);
+ if(S.cut==='oval'){for(let i=0;i<M.length;i++){const x=(i%w+.5)/w*2-1,y=(Math.floor(i/w)+.5)/h*2-1;M[i]=x*x+y*y>1?1:0}return M}
+ if(S.cut==='keep')return M;
+ const P=kmeans(L,6),g=new Uint8Array(w*h);for(let i=0;i<g.length;i++)g[i]=near(L,i,P);
+ const E=edge(w,h),n=P.map(()=>0);for(const i of E)n[g[i]]++;const bg=n.map(v=>v>=E.length*.12),q=E.filter(i=>bg[g[i]]);for(const i of q)M[i]=1;
+ while(q.length){const i=q.pop(),x=i%w;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<g.length&&!M[j]&&bg[g[j]]){M[j]=1;q.push(j)}}
+ const parts=patches(M,w,h).filter(p=>!M[p[0]]),big=Math.max(0,...parts.map(p=>p.length));for(const p of parts)if(p.length<big*.08)for(const i of p)M[i]=1;
+ if(big<w*h*.03)M.fill(0);return M}
+/* motif cells: 255 = see-through, 0 = main yarn, 1+ = picture yarns */
+function motif(mw,maxH,trim){
+ const asp=crop.h*src.height/(crop.w*src.width)*S.rg/S.sg,at=W=>{W=Math.round(cl(W,6,Math.min(MAXS,MAXR/asp)));const h=Math.max(4,Math.round(W*asp)),L=raster(W,h),M=backMask(L,W,h);let a=W,b=0,c=h,d=0;
+  for(let i=0;i<M.length;i++)if(!M[i]){const x=i%W,y=Math.floor(i/W);a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}
+  return{W,h,L,M,a,c,bw:b-a+1,bh:d-c+1}};
+ let A=at(mw);if(trim){if(S.cut==='auto')A=at(mw*A.W/A.bw);if(A.bh>maxH)A=at(Math.floor(A.W*maxH/A.bh))}else Object.assign(A,{a:0,c:0,bw:A.W,bh:A.h});
+ const{W,h,L,M}=A,fg=[],bk=[];for(let i=0;i<M.length;i++)(M[i]?bk:fg).push(i);
+ let main;if(bk.length)main=mean(L,bk);else{const E=edge(W,h),P=kmeans(L,5),n=P.map(()=>0);for(const i of E)n[near(L,i,P)]++;main=P[n.indexOf(Math.max(...n))]}
+ const F=new Float32Array(fg.length*3);fg.forEach((i,j)=>F.set(L.subarray(i*3,i*3+3),j*3));
+ const cutout=bk.length>0,one=S.tech==='str'||S.k===2,punch=cutout&&one,g=new Uint8Array(W*h).fill(255);let P;
+ if(cutout){P=kmeans(F,punch?Math.max(3,S.k-1):S.k-1);fg.forEach(i=>g[i]=1+near(L,i,P))}
+ else{P=kmeans(L,S.k).filter(p=>dist(p,0,main)>.0009).slice(0,S.k-1);const Q=[main,...P];fg.forEach(i=>g[i]=near(L,i,Q));if(S.tech==='str')twoPerRow(g,W,h,L,Q,true)}
+ tidyUp(g,W,h,Math.min(S.tidy,A.bw<45?2:99));
+ if(punch){/* two yarns a row: inner details open up to the main yarn, each row takes its commonest colour */
+  const n=P.map(()=>0);for(const v of g)if(v&&v<255)n[v-1]++;const top=n.map((_,i)=>i+1).sort((a,b)=>n[b-1]-n[a-1]),ok=top.slice(0,Math.max(1,S.k-1));
+  for(const p of patches(g,W,h)){const v=g[p[0]];if(v===255||v===top[0]||p.length>fg.length*.25)continue;
+   if(!p.some(i=>{const x=i%W;return !x||x===W-1||i<W||i>=W*(h-1)||g[i-1]===255||g[i+1]===255||g[i-W]===255||g[i+W]===255}))for(const i of p)g[i]=0}
+  for(let y=0;y<h;y++){const c={};for(let x=0;x<W;x++){const v=g[y*W+x];if(v&&v<255&&ok.includes(v))c[v]=(c[v]||0)+1}
+   const b=+(Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||top[0]);for(let x=0;x<W;x++){const i=y*W+x;if(g[i]&&g[i]<255)g[i]=b}}}
+ const o=new Uint8Array(A.bw*A.bh);for(let y=0;y<A.bh;y++)for(let x=0;x<A.bw;x++)o[y*A.bw+x]=g[(y+A.c)*W+x+A.a];
+ return{w:A.bw,h:A.bh,g:o,pal:[main,...P],cut:cutout}}
+
+/* ---------- background patterns ---------- */
+const mod=(a,b)=>((a%b)+b)%b,tile=(...r)=>(x,y)=>r[mod(y,r.length)][mod(x,r[0].length)]==='1';
+const PAT={none:null,lice:tile('1...','....','..1.','....'),checks:tile('11..','11..','..11','..11'),stripes:(x,y)=>mod(y,6)===0,diamonds:(x,y)=>mod(x+y,10)===0||mod(x-y,10)===0||(mod(x,10)===5&&mod(y,10)===0),zigzag:(x,y)=>mod(y-Math.abs(mod(x,8)-4),8)===0,
+ hearts:tile('.11.11....','1111111...','1111111...','.11111....','..111.....','...1......','..........','..........'),
+ stars:(()=>{const s=['1..1..1','.1.1.1.','..111..','1111111','..111..','.1.1.1.','1..1..1'];return(x,y)=>{const b=Math.floor(y/10),X=mod(x+3+(mod(b,2)?6:0),12),Y=mod(y,10);return X<7&&Y<7&&s[Y][X]==='1'}})()};
+const PER={none:1,lice:4,checks:4,stripes:1,diamonds:10,zigzag:8,hearts:10,stars:12};
+/* small borders for the yoke, all repeating over 12 stitches; read from the top */
+const MINI={lice:['1...','....','..1.'],checks:['11..','11..','..11','..11'],diamonds:['..1...','.111..','11111.','.111..','..1...'],zigzag:['1.....','.1...1','..1.1.','...1..'],hearts:['.1.1..','11111.','.111..','..1...'],stars:['1.1.1.','.111..','11111.','.111..','1.1.1.']};
+/* one band of h rows as 12-stitch rows */
+function border(kind,h,a,b){const o=new Uint8Array(12*h);
+ if(kind==='stripes'){for(let y=0;y<h;y++)if(y%4<2)o.fill(y%8<4?a:b,y*12,y*12+12);return o}
+ let t=MINI[kind];if(t.length>h)t=MINI.lice.slice(0,h);const step=t.length+1,n=kind==='lice'?1:Math.max(1,Math.floor((h+1)/step)),used=kind==='lice'?h:n*step-1,y0=Math.floor((h-used)/2);
+ for(let y=0;y<used;y++){const l=kind==='lice'?['1...','....','..1.','....'][y%4]:t[y%step];if(l)for(let x=0;x<12;x++)if(l[x%l.length]==='1')o[(y+y0)*12+x]=a}return o}
+/* ---------- borders, row by row ---------- */
+/* read from the top; every width divides 12 */
+const LIB={line:['Line','Strek','1'],line2:['Wide line','Bred strek','1','1','1'],dots:['Dots','Prikker','1.'],lice:['Lice','Lus','1...','....','..1.'],checks:['Checks','Ruter','11..','11..','..11','..11'],seed:['Small checks','Små ruter','1.','.1'],
+ zig:['Zigzag','Sikksakk','1.....','.1...1','..1.1.','...1..'],zig2:['Bold zigzag','Kraftig sikksakk','1....1','11..11','.1111.','..11..'],teeth:['Points up','Tagger opp','..1...','.111..','11111.','111111'],teethd:['Points down','Tagger ned','111111','11111.','.111..','..1...'],
+ dia:['Small diamonds','Små ruter på spiss','..1...','.111..','11111.','.111..','..1...'],dia2:['Large diamonds','Store diamanter','.....1......','....111.....','...11111....','..111.111...','.111...111..','..111.111...','...11111....','....111.....','.....1......'],
+ leaf:['Leaves','Blader','..1...','..1...','.111..','.111..','11111.','11.11.','1...1.'],cross:['Crosses','Kryss','1...1.','.1.1..','..1...','.1.1..','1...1.'],star:['Snow stars','Snøstjerner','1.1.1.','.111..','11111.','.111..','1.1.1.'],
+ rose:['Selbu rose','Selburose','...1...1....','...11.11....','.1.11.11.1..','.111.1.111..','..111.111...','.....1......','..111.111...','.111.1.111..','.1.11.11.1..','...11.11....','...1...1....'],
+ heart:['Hearts','Hjerter','.1.1..','11111.','11111.','.111..','..1...'],tree:['Spruce trees','Grantrær','.....1......','....111.....','...11111....','....111.....','...11111....','..1111111...','...11111....','..1111111...','.111111111..','.....1......','.....1......']};
+const B_=(p,f,b,g=1)=>({p,f,b,g});
+const SETS={ice:[B_('lice',1,0,2),B_('teeth',2,0,0),B_('zig2',1,2,1),B_('leaf',3,2,1),B_('dia',1,2,1),B_('zig2',3,2,1),B_('teethd',1,2,0),B_('zig',2,1,2),B_('dots',2,1,2)],
+ selbu:[B_('line',1,0),B_('dots',1,0),B_('line',1,0,2),B_('rose',2,0,2),B_('line',1,0),B_('dots',1,0),B_('line',1,0,2),B_('star',2,0,2),B_('dots',1,0),B_('lice',2,0)],
+ wood:[B_('line2',1,0,0),B_('teethd',1,0,2),B_('tree',2,0,2),B_('line',1,0,1),B_('star',2,0,2),B_('line',1,0,1),B_('dots',2,0,1)],
+ love:[B_('dots',4,0,1),B_('line',2,0,1),B_('heart',4,0,2),B_('line',2,0,1),B_('dia',4,0,1),B_('line',2,0,1),B_('heart',4,0,2),B_('dots',2,0,1)],
+ lines:[B_('line2',1,0,2),B_('line2',2,0,2),B_('line2',3,0,2),B_('line2',1,0,2),B_('line2',2,0,2)]};
+DEF.bands=SETS.ice;S.bands=fresh().bands;
+const BOX=['#77787b','#17171a','#f4f1ea','#b4b5b8','#a81e2b','#2f5f8f'];
+const hexLab=h=>toLab(...rgb(h).map(v=>lin[v])),norm=h=>toHex(hexLab(h));
+let picPal=[];
+const lay=()=>S.pic==='no'?'none':S.lay,boxRaw=i=>S.box[i]||(S.pic!=='no'&&picPal[i])||BOX[i],boxHex=i=>{const n=norm(boxRaw(i));return over[n]||n};
+const lines=b=>b.p==='own'?b.d:LIB[b.p].slice(2);
+/* a yarn from the box, as an index in the palette in use */
+function yarnIdx(mo,i){if(!i)return 0;const l=hexLab(boxRaw(i));let j=mo.pal.findIndex(p=>dist(p,0,l)<.0002);if(j<0){mo.pal.push(l);j=mo.pal.length-1}return j}
+/* picture (or none) with its yarns ready; remembers the picture colours for the yarn box */
+function subject(...a){const mo=S.pic==='no'?{w:0,h:0,g:new Uint8Array(0),pal:[hexLab(boxRaw(0))],cut:true}:motif(...a);picPal=S.pic==='no'?[]:mo.pal.map(toHex);if(S.box[0])mo.pal[0]=hexLab(S.box[0]);return mo}
+/* rows from the bottom: l = pattern stitches seen from the centre stitch, f and b = yarns */
+function bandRows(b,mo){const L=lines(b),f=yarnIdx(mo,b.f),g=yarnIdx(mo,b.b),o=[];
+ for(let y=L.length-1;y>=0;y--){const s=L[y],c=Math.floor((s.length-1)/2);o.push({f,b:g,l:Array.from({length:12},(_,i)=>s[mod(i+c,s.length)]==='1')})}
+ for(let i=0;i<b.g;i++)o.push({f,b:g,l:null});return o}
+const paint=(g,w,y,b,cx)=>{for(let x=0;x<w;x++)g[y*w+x]=b.l&&b.l[mod(x-cx,12)]?b.f:b.b};
+/* yoke: borders stacked upwards, with plain decrease rounds only between them */
+function stackYoke(list,mo,T0,N,start,dr){const up=dr-start,rows=[],dec=[],count=[],txt=[];let prev=T0,bg=0,placed=0;
+ const goal=r=>Math.max(N,12*Math.round(T0*(N/T0)**cl((r-.42*dr)/(.58*dr),0,1)/12)),less=t=>{dec.push(rows.length);count.push(t);txt.push(tr(`Round ${rows.length+1}`,`Omgang ${rows.length+1}`)+`: ${evenly(prev,prev-t)} = ${t} ${tr('stitches','masker')}.`);rows.push({l:null,b:bg,f:bg});prev=t};
+ for(let i=0;list.length;i++){if(i>=list.length&&!S.loop&&S.bp!=='full')break;const b=bandRows(list[i%list.length],mo);let t=goal(start+rows.length+b.length*.6);t=Math.max(Math.min(t,12*Math.floor(prev/12)),12*Math.ceil(prev*.66/12));
+  const need=t<prev&&(prev%12>0||t<=prev*.92);if(rows.length+b.length+(need?1:0)>up-2)break;if(need)less(t);rows.push(...b);bg=b[0].b;placed++}
+ /* plain rounds up to the neck take the decreases that are left */
+ const left=up-rows.length,n=prev>N?cl(Math.ceil(Math.log(N/prev)/Math.log(.74)),1,left):0,r0=rows.length,from=prev;
+ for(let i=0;i<n;i++){while(rows.length<r0+Math.floor(left*i/n))rows.push({l:null,b:bg,f:bg});less(i===n-1?N:12*Math.round(from*(N/from)**((i+1)/n)/12))}
+ while(rows.length<up)rows.push({l:null,b:bg,f:bg});
+ const c=new Uint8Array(12*up);rows.forEach((r,i)=>paint(c,12,up-1-i,r,6));return{c,dec,count,txt,bg,placed}}
+/* 'every so many stitches' instruction for D decreases in T stitches */
+function evenly(T,D){const q=Math.floor(T/D),m=T-q*D,g=(k,n)=>n?tr(`${k?`(knit ${k}, knit 2 together)`:'(knit 2 together)'} ${n} times`,`${k?`(${k} rett, 2 rett sammen)`:'(2 rett sammen)'} ${n} ganger`):'';return[g(q-2,D-m),g(q-1,m)].filter(Boolean).join(tr(', then ',', deretter '))}
+function cloth(w,h,mo,pc,stamps,oy=0,bk){const g=new Uint8Array(w*h),f=PAT[S.pat],cx=Math.floor(w/2);
+ if(f&&pc)for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(f(x-cx,y+oy))g[y*w+x]=pc;
+ if(bk)for(let y=0;y<h;y++){const b=bk(h-1-y);if(b)paint(g,w,y,b,cx)}
+ const each=(fn)=>{for(const[sx,sy]of stamps)for(let y=0;y<mo.h;y++)for(let x=0;x<mo.w;x++){const v=mo.g[y*mo.w+x];if(v<255)fn(sx+x,sy+y,v)}},set=(x,y,v)=>{if(x>=0&&x<w&&y>=0&&y<h)g[y*w+x]=v};
+ if(S.tech!=='str')each((x,y)=>{for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)set(x+i,y+j,0)});
+ if(S.tech==='str'&&stamps.length){const rows=new Set;each((x,y)=>rows.add(y));for(const y of rows)for(let x=0;x<w;x++)set(x,y,0)}
+ each(set);return g}
+
+/* ---------- sweater measurements and shaping ---------- */
+/* finished cm: chest, hem to underarm, sleeve to underarm, armhole depth, wrist, upper arm, neck */
+const SIZES={'4 years':[66,24,27,15,16,24,38],'8 years':[76,30,34,17,17,27,42],XS:[90,38,45,20,20,32,46],S:[96,40,46,21,20,34,48],M:[104,41,47,22,21,36,50],L:[112,42,48,23,22,39,52],XL:[120,43,48,24,23,42,54],XXL:[130,44,48,25,24,46,56]};
+const RIB=5,sts=c=>c*S.sg/10,rws=c=>Math.round(c*S.rg/10),even=v=>2*Math.round(v/2);
+/* spread n changes over a number of rows, as two regular runs */
+function sched(n,rows){n=Math.max(0,n);if(!n)return{at:[],t:tr('no change','ingen endring')};let lo=2*Math.floor(rows/n/2),hi,a,c;
+ if(!lo){lo=1;hi=2;c=cl(rows-n,0,n);a=n-c}else{hi=lo+2;c=cl(Math.floor((rows-lo*n)/2),0,n);a=n-c}
+ const at=[];let r=0;for(let i=0;i<c;i++)at.push(r+=hi);for(let i=0;i<a;i++)at.push(r+=lo);
+ const o=v=>v===1?tr('every row','på hver pinne'):v===2?tr('every 2nd row','på hver 2. pinne'):tr(`every ${v}th row`,`på hver ${v}. pinne`),x=v=>v===1?tr('once','1 gang'):v+tr(' times',' ganger');
+ return{at,t:[c&&`${o(hi)} ${x(c)}`,a&&`${o(lo)} ${x(a)}`].filter(Boolean).join(tr(', then ',', deretter '))}}
+const done=(s,q)=>{let n=0;for(const r of s.at)if(r<=q)n++;return n};
+
+function build(){
+ const[,,,depth,wrist,arm0,neck]=SIZES[S.size],T=S.shape,yoke=T==='yoke',LA=lay(),rep=LA==='row'||LA==='all',vee=S.neck==='v';
+ const bo=S.bo==='on'&&S.bands.length>0,bTop=bo&&S.bp!=='hem',full=S.bp==='full',hem=S.bp==='hem'||S.bp==='both';
+ const ub=rws(S.bl-RIB),dr=rws(depth),sr=rws(S.sl-RIB),half=Math.round(dr*.47),per=PER[S.pat],per2=bo?(per%12?per*12/(per%4?per%2?1:2:4):12):per,arm=T==='drop'?2*depth:arm0;
+ let F=even(sts(S.chest)/2);const A=even(sts(arm)),W0=even(sts(wrist));
+ const nw=Math.round(sts(neck)*.18),nd=rws(vee?depth*(yoke?.45:.72):depth*.32);
+ const mo=subject(Math.min(Math.round(sts(S.mw)),F),!rep?(yoke?ub:ub+dr-nd)-4:LA==='row'&&!yoke?ub-4:half-3,true);
+ const pc=addPat(mo),seq=bo?S.bands.flatMap(b=>bandRows(b,mo)):[],L=seq.length,last=L?seq[L-1].b:0;
+ let R1=mo.w+S.gap;const onBody=rep&&!(yoke&&LA==='row');if(!onBody){const p=bo?12:per;let k=p;while(k%2||2*k%p)k*=2;if(p%4===0)k=p/2;const f=k*Math.round(F/k);if(Math.abs(f-F)<=F*.04)F=f}
+ if(onBody){const n=Math.max(2,even(2*F/R1));R1=Math.max(mo.w,Math.round(2*F/n));F=n/2*R1;if(F%2)F++}
+ const H=ub+(yoke?0:dr),top=H-ub,put=[],sput=[],SH=sr+dr;
+ /* which border row lies at row r of a piece whose underarm is at row j */
+ const bk=j=>!bo?null:r=>{const k=r-j;if(full)return seq[mod(k,L)];if(k>=0)return bTop?S.loop?seq[k%L]:k<L?seq[k]:last?{l:null,b:last,f:last}:null:null;return hem&&r<L?seq[r]:null};
+ /* where the motifs go; y counts from the top of the piece */
+ const line=(o,w,y,off)=>{for(let k=-20;k<=20;k++){const x=Math.round(w/2+(k+off)*R1-mo.w/2);if(x>-mo.w&&x<w)o.push([x,y])}};
+ const inc=sched((A-W0)/2,sr),sw=r=>r<sr?W0+2*done(inc,r):A;
+ const sline=(y,off)=>{const r=SH-1-(y+mo.h-1),room=r<0?0:sw(r);for(let k=-6;k<=6;k++){const c=(k+off)*R1;if(Math.abs(c)+mo.w/2<=room/2)sput.push([Math.round(A/2+c-mo.w/2),y])}};
+ const n2=F/R1,o0=n2%2?0:.5;
+ if(LA==='one')put.push([Math.round((F-mo.w)/2),yoke?Math.max(2,Math.round((ub-mo.h)*.25)):nd+Math.min(rws(3),Math.max(2,H-nd-mo.h))]);
+ else if(LA==='row'){if(!yoke){line(put,F,top+3,o0);sline(dr+3,0)}}
+ else if(LA==='all'){const st=mo.h+Math.max(3,Math.round(S.gap*.8));let i=0;for(let y=yoke?3:top%st-st+3;y+mo.h<H;y+=st,i++)line(put,F,y,i%2?.5:0);i=0;for(let y=yoke?dr+3:dr%st-st+3;y+mo.h<SH;y+=st,i++)sline(y,i%2?.5:0)}
+ const fc=cloth(F,H,mo,pc,put,-top,bk(ub)),bc=LA==='one'?cloth(F,H,mo,pc,[],-top,bk(ub)):fc,sc=cloth(A,SH,mo,pc,sput,-dr,bk(sr));
+ /* shaping */
+ const steps=[],u=Math.max(2,Math.round(sts(2.2)));let hw=()=>F/2,cap=()=>A/2,capR=0,cross=F,y=null,skip=0;
+ steps.push([tr('Body','Bol'),S.work==='round'?tr(`Cast on ${2*F} stitches in the round, rib ${RIB} cm, then follow the front chart for ${ub} rounds to the underarm.`,`Legg opp ${2*F} masker på rundpinne og strikk ${RIB} cm vrangbord. Følg så diagrammet for forstykket i ${ub} omganger til ermehullet.`)
+  :tr(`Cast on ${F} stitches each for front and back (add edge stitches), rib ${RIB} cm, then follow the front chart for ${ub} rows to the underarm.`,`Legg opp ${F} masker til hvert av for- og bakstykket (pluss kantmasker) og strikk ${RIB} cm vrangbord. Følg så diagrammet for forstykket i ${ub} pinner til ermehullet.`)],
+  [tr('Sleeves (make 2)','Ermer (strikk 2)'),tr(`Cast on ${W0}, rib ${RIB} cm, then increase 1 stitch at each side ${inc.t} (${A} stitches). Sleeve to underarm: ${S.sl} cm.`,`Legg opp ${W0} masker og strikk ${RIB} cm vrangbord. Øk så 1 maske i hver side ${inc.t} (${A} masker). Ermelengde til ermehullet: ${S.sl} cm.`)]);
+ if(T==='drop')steps.push([tr('Straight shoulders','Rett erme'),tr(`No armhole decreases. Knit front and back straight for ${dr} more rows. Bind off the sleeve straight across and sew it to the ${depth} cm deep armhole.`,`Ingen felling til ermehull. Strikk for- og bakstykket rett opp i ${dr} pinner til. Fell av ermet rett over og sy det til det ${depth} cm dype ermehullet.`)]);
+ if(T==='set'){cross=even(F*.78);const d=(F-cross)/2,b=Math.round(d*.5),s=sched(d-b,2*(d-b)),cr=Math.round(dr*.65),tp=even(A*.25),cs=sched((A-2*b-tp)/2,cr-1);hw=q=>F/2-b-done(s,q);capR=cr;cap=q=>q>=cr?0:A/2-b-done(cs,q);
+  steps.push([tr('Armholes','Ermehullsfelling'),tr(`Bind off ${b} stitches at each side, then decrease 1 at each side ${s.t}. ${cross} stitches left. Knit straight until the armhole has ${dr} rows.`,`Fell av ${b} masker i hver side, og fell så 1 maske i hver side ${s.t}. ${cross} masker igjen. Strikk rett opp til ermehullet har ${dr} pinner.`)],
+   [tr('Sleeve cap','Ermetopp'),tr(`Bind off ${b} at each side, then decrease 1 at each side ${cs.t}. Bind off the last ${tp} stitches.`,`Fell av ${b} masker i hver side, og fell så 1 maske i hver side ${cs.t}. Fell av de siste ${tp} maskene.`)])}
+ if(T==='rag'){const N=2*nw,s=sched(F/2-u-nw,dr-1),tp=even(sts(neck)*.14),cs=sched(A/2-u-tp/2,dr-1);hw=q=>F/2-u-done(s,q);capR=dr;cap=q=>A/2-u-done(cs,q);
+  steps.push([tr('Raglan','Raglanfelling'),tr(`Bind off ${u} stitches on each side of both underarms. Front and back: decrease 1 at each raglan line ${s.t}, to ${N} stitches. Sleeves: ${cs.t}, to ${tp} stitches.`,`Fell av ${u} masker på hver side av begge ermehullene. For- og bakstykke: fell 1 maske ved hver raglanlinje ${s.t}, til ${N} masker. Ermer: ${cs.t}, til ${tp} masker.`)],
+   [tr('Decrease stitch','Slik feller du'),S.dec==='pair'?tr('Keep 2 plain stitches on each raglan line. Before the line knit 2 together, after it slip 1, knit 1, pass over.','Hold 2 ensfargede masker i hver raglanlinje. Før linjen: 2 rett sammen. Etter linjen: ta 1 løs av, 1 rett, trekk den løse over.')
+    :tr('Use a centred double decrease on one line stitch: slip 2 together, knit 1, pass both over. It takes 1 stitch from each side. In rows where only one side decreases, use a single decrease on that side.','Bruk dobbel felling over én midtmaske: ta 2 masker løs av samtidig, 1 rett, trekk begge over. Det feller 1 maske på hver side. På pinner der bare én side felles, bruk en enkel felling der.')])}
+ const nk=sched(nw,nd-1),high=S.neck==='high',band=high?tr('Pick up stitches around the neck and rib 8 cm for a high neck.','Plukk opp masker rundt halsen og strikk 8 cm vrangbord til høy hals.'):tr('Pick up and rib the neckband.','Plukk opp masker og strikk vrangbord til halskant.');
+ if(yoke){const ua=2*Math.round(.04*2*F),J=2*F+2*A-4*ua,want=mo.w+S.gap,h0=!bTop?half:rep?Math.min(half,mo.h+4):0,rw=rep?Math.max(per*Math.ceil((mo.w+1)/per),per*Math.round(want/per)):bTop?12:per*Math.max(1,Math.ceil(12/per)),m=Math.max(1,Math.round(J/rw)),T0=rw*m,N=12*Math.max(3,Math.round(sts(neck)/12));
+  const c=h0?cloth(rw,h0,mo,pc,rep?[[Math.floor((rw-mo.w)/2),Math.max(1,Math.floor((h0-mo.h)/2))]]:[],-h0):new Uint8Array(0),up=dr-h0;let U;
+  if(bTop){U=stackYoke(S.bands,mo,T0,N,h0,dr);skip=S.loop||full?0:S.bands.length-U.placed;U.cx=6}
+  else{const nD=cl(Math.floor(up/5),3,5),fc2=pc||addPat(mo,true),others=mo.pal.map((_,i)=>i).filter(i=>i&&i!==fc2&&mo.g.includes(i)),alt=others.length?others[0]:fc2,uc=new Uint8Array(12*up),dec=[],count=[],txt=[];let prev=T0;
+   for(let i=0;i<nD;i++){const a=Math.round(up*i/nD),b=Math.round(up*(i+1)/nD),t=i===nD-1?N:Math.min(prev-12,12*Math.round(T0*(N/T0)**((i+1)/nD)/12));dec.push(a);count.push(t);
+    const mode=S.top==='same'?(S.pat==='none'?'border':S.pat):S.top;
+    if(mode!=='plain'){const kind=mode==='border'?['diamonds','zigzag','stars','lice','checks'][i]:mode,bd=border(kind,b-a-1,mode==='border'&&i%2?alt:fc2,alt);uc.set(bd,(up-b)*12)}
+    txt.push(tr(`Round ${a+1}`,`Omgang ${a+1}`)+`: ${evenly(prev,prev-t)} = ${t} ${tr('stitches','masker')}.`);prev=t}
+   U={c:uc,dec,count,txt,bg:0,cx:2.5}}
+  Object.assign(U,{w:12,h:up});y={w:rw,h:h0,c,T0,m,up:U};
+  const adj=T0===J?'':T0>J?tr(`Increase ${T0-J} evenly in the first round, to ${T0}. `,`Øk ${T0-J} masker jevnt fordelt på første omgang, til ${T0}. `):tr(`Decrease ${J-T0} evenly in the first round, to ${T0}. `,`Fell ${J-T0} masker jevnt fordelt på første omgang, til ${T0}. `);
+  steps.push([tr('Join the yoke','Sett sammen bærestykket'),tr(`Put ${ua} stitches on hold at each underarm, on body and sleeves. Join everything: ${J} stitches. ${adj}`,`Sett ${ua} masker på tråd under hver arm, både på bol og ermer. Sett alt inn på samme pinne: ${J} masker. ${adj}`)+(h0?tr(`Knit the lower yoke chart ${m} times around, ${h0} rounds without decreases.`,`Strikk diagrammet for nedre bærestykke ${m} ganger rundt, ${h0} omganger uten felling.`):'')],
+   [tr('Round yoke','Rundfelling'),tr(`${h0?'Then knit':'Knit'} the upper yoke chart. Decrease rounds are knitted in one colour, between the borders, and the pattern repeats over 12 stitches. ${U.txt.join(' ')} Centre the pattern at the middle of the front.`,`Strikk ${h0?'så ':''}diagrammet for øvre bærestykke. Felleomgangene strikkes ensfarget mellom bordene, og mønsteret går over 12 masker. ${U.txt.join(' ')} Sentrer mønsteret midt foran.`)],
+   vee?[tr('V-neck','V-hals'),tr(`Knit the yoke in the round as usual. Then mark a V from the centre front, starting ${nd} rounds below the neck and reaching ${2*Math.round(N*.17)} stitches wide at the top. Sew two machine seams along each side, cut the V open, and pick up and rib the neckband.`,`Strikk bærestykket rundt som vanlig. Merk så en V midt foran. Den starter ${nd} omganger under halsen og er ${2*Math.round(N*.17)} masker bred øverst. Sy to maskinsømmer langs hver side, klipp opp V-en, plukk opp masker og strikk vrangbord til halskant.`)]
+   :[tr('Neck','Hals'),tr('Knit a few short rows across the back in one colour if you want a higher back neck. ','Strikk gjerne noen ensfargede vendepinner over nakken for å få høyere nakke. ')+(high?tr(`Rib 8 cm over the ${N} stitches for a high neck.`,`Strikk 8 cm vrangbord over de ${N} maskene til høy hals.`):tr(`Rib the neckband over the ${N} stitches.`,`Strikk vrangbord til halskant over de ${N} maskene.`))])}
+ else steps.push(vee?[tr('V-neck','V-hals'),tr(`Split at the centre front ${nd} rows below the top. Decrease 1 at each neck edge ${nk.t}. ${band}`,`Del midt foran ${nd} pinner før toppen. Fell 1 maske mot halsen i hver side ${nk.t}. ${band}`)]
+  :[tr('Round neck','Rund hals'),tr(`Shape the front neck over the last ${nd} rows as the chart shows: bind off the centre stitches, then decrease at each neck edge. Back neck: ${2*nw} stitches. ${band}`,`Form halsen foran over de siste ${nd} pinnene slik diagrammet viser: fell av de midterste maskene, og fell så mot halsen i hver side. Nakke: ${2*nw} masker. ${band}`)]);
+ const cutp=(c,w,h,f)=>{const g=c.slice();for(let Y=0;Y<h;Y++){const r=h-1-Y;for(let x=0;x<w;x++)if(f(Math.abs(x+.5-w/2),r))g[Y*w+x]=255}return g};
+ const neckHole=(x,q)=>{const t=dr-1-q;return t<nd&&(vee?x<nw-done(nk,t):(x/nw)**2+(t/nd)**2<1)};
+ const body=(x,r)=>r>=ub&&x>hw(r-ub),pcs=[{name:yoke?tr('Front, to underarm','Forstykke, til ermehullet'):tr('Front','Forstykke'),w:F,h:H,c:fc,g:cutp(fc,F,H,(x,r)=>body(x,r)||(!yoke&&r>=ub&&neckHole(x,r-ub))),n:1},
+  {hide:1,w:F,h:H,c:bc,g:cutp(bc,F,H,body),n:1},{name:tr('Sleeve','Erme'),w:A,h:sr+capR,c:sc.slice((SH-sr-capR)*A),n:2}];
+ const s=pcs[2];s.g=cutp(s.c,A,s.h,(x,r)=>x>(r<sr?sw(r)/2:cap(r-sr)));
+ if(y){if(y.h)pcs.push({name:tr('Lower yoke, one repeat','Nedre bærestykke, én rapport'),w:y.w,h:y.h,c:y.c,g:y.c.slice(),n:y.m});const u=y.up;let sum=0;for(let r=0;r<u.h;r++){const i=u.dec.findLastIndex(d=>d<=r);sum+=i<0?y.T0:u.count[i]}
+  pcs.push({name:y.h?tr('Upper yoke, one repeat','Øvre bærestykke, én rapport'):tr('Yoke, one repeat','Bærestykke, én rapport'),w:12,h:u.h,c:u.c,g:u.c.slice(),n:sum/u.h/12,dec:new Set(u.dec.map(d=>d+1))})}
+ /* a plain stitch on each side of the raglan lines */
+ if(T==='rag'&&!bTop)for(const[p,b0,f]of[[pcs[0],ub,hw],[pcs[1],ub,hw],[s,sr,cap]])for(let Y=0;Y<p.h-b0;Y++){const q=p.h-1-Y-b0;for(let x=0;x<p.w;x++){const i=Y*p.w+x,e=Math.abs(x+.5-p.w/2);if(e<=f(q)&&e>f(q)-1){p.c[i]=0;if(p.g[i]<255)p.g[i]=0}}}
+ return{pcs,pal:mo.pal,extra:rws(RIB)*(2*F+2*W0),neckSt:rws(high?8:3)*sts(neck),neckCol:bTop&&!S.loop&&!full?last:0,steps,cut:mo.cut,skip,sw:{F,A,W0,ub,dr,sr,SH,sc,depth,nw,nd,vee,high,cross,y,arm,wrist,T,P:per2,fold:LA!=='all'}}}
+/* the background pattern borrows a picture yarn or adds one */
+function addPat(mo,force){if(S.pat==='none'&&!force)return 0;const p=mo.pal;if(S.pic==='no')return yarnIdx(mo,S.pb);
+ if(S.py==='pic'){const used=p.map(()=>0);for(const v of mo.g)if(v<255)used[v]++;let b=0,d=.12;for(let i=1;i<p.length;i++)if(used[i]&&Math.abs(p[i][0]-p[0][0])>d){d=Math.abs(p[i][0]-p[0][0]);b=i}if(b)return b}
+ p.push(p[0][0]<.68?[.955,.004,.016]:[.27,.012,-.035]);return p.length-1}
+
+const size=()=>({w:Math.round(sts(S.cm)),h:Math.max(1,lay()==='one'?Math.round(S.cm*(crop.h*src.height)/(crop.w*src.width)*S.rg/10):rws(S.hc))});
+function panel(){const{w,h}=size(),LA=lay(),bo=S.bo==='on'&&S.bands.length>0,name=tr('Chart','Diagram');
+ if(LA==='one'&&S.pat==='none'&&!bo){const L=raster(w,h),P=kmeans(L,S.k),g=new Uint8Array(w*h);for(let i=0;i<g.length;i++)g[i]=near(L,i,P);
+  if(S.tech==='str')twoPerRow(g,w,h,L,P);tidyUp(g,w,h,S.tidy);if(S.tech==='str')twoPerRow(g,w,h,L,P);return{pcs:[{name,w,h,g,n:1}],pal:P,extra:0,cut:true}}
+ const one=LA==='one',mo=subject(one?w:Math.min(w,Math.round(sts(S.mw))),h-2,!one),pc=addPat(mo),put=[],seq=bo?S.bands.flatMap(b=>bandRows(b,mo)):[];
+ if(one)put.push([0,0]);else if(LA!=='none'){const p=mo.w+S.gap,v=mo.h+Math.max(3,Math.round(S.gap*.8)),n=Math.max(1,Math.floor((w+S.gap)/p)),line=(k,y)=>{for(let i=0;i<k;i++)put.push([Math.round((w-(k*p-S.gap))/2+i*p),y])};
+  if(LA==='row')line(n,Math.floor((h-mo.h)/2));else{const m=Math.max(1,Math.floor((h+v-mo.h)/v)),y0=Math.floor((h-(m*v-(v-mo.h)))/2);for(let i=0;i<m;i++)line(i%2&&n>1?n-1:n,y0+i*v)}}
+ return{pcs:[{name,w,h,g:cloth(w,h,mo,pc,put,0,bo?r=>S.loop?seq[r%seq.length]:seq[r]:null),n:1}],pal:mo.pal,extra:0,cut:mo.cut}}
+
+function compute(){
+ const sweat=S.make==='sweater';
+ if(!sweat){const{w,h}=size();if(w>MAXS||h>MAXR||w<4||h<4){R=null;return tr(`That would be ${w} stitches by ${h} rows. The limit is ${MAXS} by ${MAXR}: choose a smaller size.`,`Det blir ${w} masker og ${h} pinner. Grensen er ${MAXS} ganger ${MAXR}: velg en mindre størrelse.`)}}
+ const B=sweat?build():panel(),P=B.pal,cnt=P.map(()=>0),st=.1/S.sg,fl=P.map(()=>0);cnt[0]+=B.extra;if(B.neckSt)cnt[B.neckCol]+=B.neckSt;let float=0,perRow=0,areas=0;
+ for(const p of B.pcs){for(let y=0;y<p.h;y++){const last={},rc={};let wide=0;for(let X=0;X<p.w;X++){const v=p.g[y*p.w+X];if(v===255)continue;wide++;cnt[v]+=p.n;if(v in last)float=Math.max(float,X-last[v]-1);last[v]=X;rc[v]=(rc[v]||0)+1}
+   const ks=Object.keys(rc);perRow=Math.max(perRow,ks.length);if(S.tech==='str'&&ks.length>1)for(const v of ks)fl[v]+=(wide-rc[v])*st*p.n}
+  if(S.tech==='int')for(const q of patches(p.g,p.w,p.h))if(p.g[q[0]]<255){fl[p.g[q[0]]]+=.3*p.n;areas+=Math.round(p.n)}}
+ const ord=P.map((_,i)=>i).filter(i=>cnt[i]).sort((a,b)=>cnt[b]-cnt[a]),inv=[];ord.forEach((o,i)=>inv[o]=i);
+ const seen=new Set,remap=a=>{if(!a||seen.has(a))return;seen.add(a);for(let i=0;i<a.length;i++)if(a[i]<255)a[i]=inv[a[i]]??inv[0]??0};
+ for(const p of B.pcs){remap(p.g);remap(p.c)}if(B.sw)remap(B.sw.sc);
+ const pcs=B.pcs.filter(p=>!p.hide);
+ R={pcs,front:B.pcs[0],base:ord.map(i=>toHex(P[i])),count:ord.map(i=>Math.round(cnt[i])),m:ord.map(i=>Math.max(1,Math.ceil((cnt[i]*st*3.2+fl[i])*1.15))),float,perRow,areas,steps:B.steps||[],sw:B.sw,main:inv[0]??0,neck:inv[B.neckCol||0]??0,skip:B.skip||0,cut:B.cut};
+ R.total=R.count.reduce((a,b)=>a+b,0);use(piece);return''}
+function use(i){piece=i<R.pcs.length?i:0;const p=R.pcs[piece];R.w=p.w;R.h=p.h;R.g=p.g;R.dec=p.dec||new Set}
+const cols=()=>R.base.map(b=>over[b]||b);
+
+/* ---------- symbols, shared by screen and PDF ---------- */
+/* returns strokes in a unit square: polylines */
+const circ=r=>Array.from({length:13},(_,i)=>[.5+r*Math.cos(i*Math.PI/6),.5+r*Math.sin(i*Math.PI/6)]);
+const SYM=[[],[[[.25,.25],[.75,.75]],[[.75,.25],[.25,.75]]],[circ(.27)],[[[.25,.78],[.75,.22]]],[[[.5,.2],[.5,.8]],[[.2,.5],[.8,.5]]],[[[.5,.22],[.8,.76],[.2,.76],[.5,.22]]],[[[.22,.5],[.78,.5]]],[[[.27,.27],[.73,.27],[.73,.73],[.27,.73],[.27,.27]]],[[[.5,.22],[.5,.78]]],[[[.2,.3],[.5,.76],[.8,.3],[.2,.3]]],[[[.22,.38],[.78,.38]],[[.22,.62],[.78,.62]]],[[[.5,.2],[.8,.5],[.5,.8],[.2,.5],[.5,.2]]],[[[.25,.22],[.75,.78]]],[[[.38,.22],[.38,.78]],[[.62,.22],[.62,.78]]],[[[.25,.65],[.5,.3],[.75,.65]]],[[[.25,.35],[.5,.7],[.75,.35]]]];
+function sym(x,i,X,Y,w,h){const s=Math.min(w,h),ox=X+(w-s)/2,oy=Y+(h-s)/2;x.beginPath();for(const l of SYM[i])l.forEach(([a,b],j)=>x[j?'lineTo':'moveTo'](ox+a*s,oy+b*s));x.stroke()}
+const LET='ABCDEFGHIJKLMNOP';
+
+/* ---------- drawing ---------- */
+function knit(cw,ch){const{w,h,g}=R,c=mk(w*cw,Math.ceil(h*ch)),x=c.getContext('2d'),over=ch*.45;
+ const sp=cols().map(col=>{const s=mk(cw,Math.ceil(ch+over)),k=s.getContext('2d'),H=ch+over;
+  for(const f of[0,1]){k.save();if(f){k.translate(cw,0);k.scale(-1,1)}k.beginPath();k.moveTo(cw*.03,0);k.quadraticCurveTo(cw*.42,over*.5,cw*.49,over*1.25);k.lineTo(cw*.49,H);k.quadraticCurveTo(cw*.1,H*.8,cw*.03,ch*.72);k.closePath();
+   k.fillStyle=col;k.fill();k.fillStyle=f?'#0002':'#ffffff1c';k.fill();if(cw>7){k.strokeStyle='#0003';k.lineWidth=cw*.05;k.stroke()}k.restore()}return s});
+ const C=cols();for(let y=0;y<h;y++)for(let X=0;X<w;X++){const v=g[y*w+X];if(v===255)continue;x.fillStyle=C[v];x.fillRect(X*cw,Math.floor(y*ch),cw,Math.ceil(ch)+1)}
+ x.globalCompositeOperation='source-atop';x.fillStyle='#0000004d';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='source-over';
+ for(let y=0;y<h;y++)for(let X=0;X<w;X++)if(g[y*w+X]<255)x.drawImage(sp[g[y*w+X]],X*cw,y*ch-over*.5);
+ return c}
+function grid(cw,ch,px){const{w,h,g}=R,C=cols(),fs=Math.max(10*px,Math.min(ch*.8,14*px)),ml=Math.ceil(fs*2.3),mb=Math.ceil(fs*1.7),c=mk(w*cw+ml*2,h*ch+mb),x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+ for(let y=0;y<h;y++)for(let X=0;X<w;X++){x.fillStyle=C[g[y*w+X]]||'#fff';x.fillRect(ml+X*cw,y*ch,cw,ch)}
+ if(cw>=9*px){x.lineWidth=Math.max(1,cw/14);const I=C.map(inkOn);for(let i=1;i<C.length;i++){x.strokeStyle=I[i];for(let y=0;y<h;y++)for(let X=0;X<w;X++)if(g[y*w+X]===i)sym(x,i,ml+X*cw,y*ch,cw,ch)}}
+ const line=(a,b,c2,d,big)=>{x.fillStyle=big?'#000':'#00000055';const t=big?Math.max(1,Math.round(px)):1;x.fillRect(a,b,c2||t,d||t)};
+ for(const big of[0,1]){if(!big&&cw<4*px)continue;
+  for(let i=0;i<=w;i++)if(!(i%10)==big)line(ml+(w-i)*cw,0,0,h*ch,big);
+  for(let i=0;i<=h;i++)if(!(i%10)==big)line(ml,Math.min((h-i)*ch,c.height-1),w*cw,0,big)}
+ if(g.includes(255)){const no=(X,y)=>X<0||y<0||X>=w||y>=h||g[y*w+X]===255,o=Math.max(1,Math.round(px));x.fillStyle='#fff';for(let y=0;y<h;y++)for(let X=0;X<w;X++)if(no(X,y))x.fillRect(ml+X*cw,y*ch,cw+(X===w-1?o:0),ch);
+  x.fillStyle='#000';for(let y=0;y<h;y++)for(let X=0;X<w;X++)if(!no(X,y)){const a=ml+X*cw,b=y*ch;if(no(X-1,y))x.fillRect(a,b,o,ch);if(no(X+1,y))x.fillRect(a+cw-o,b,o,ch);if(no(X,y-1))x.fillRect(a,b,cw,o);if(no(X,y+1))x.fillRect(a,b+ch-o,cw,o)}}
+ x.fillStyle='#000';x.font=`${fs}px Figtree,sans-serif`;x.textBaseline='middle';
+ const every=ch>=fs*.95;
+ for(let r=1;r<=h;r++){if(!every&&r%10&&!R.dec.has(r))continue;const y=(h-r+.5)*ch,left=S.work==='flat'&&r%2===0;if(y<fs/2)continue;x.fillStyle=R.dec.has(r)?'#c00018':'#000';x.textAlign=left?'right':'left';x.fillText(r,left?ml-fs*.3:ml+w*cw+fs*.3,y)}
+ x.fillStyle='#000';x.textAlign='center';for(let s=10;s<=w;s+=10)x.fillText(s,ml+(w-s+.5)*cw,h*ch+mb/2);
+ return c}
+/* ---------- sweater preview: every pixel is traced back to a stitch ---------- */
+let swCache=null;
+function sweater(){
+ const key=cols().join();if(swCache&&swCache.R===R&&swCache.key===key)return swCache.c;
+ const q=R.sw,sc=10/S.sg,rc=10/S.rg,C=cols().map(rgb),M=C[R.main],NC=C[R.neck],B=q.F*sc/2,Lb=RIB+q.ub*rc,dep=q.dr*rc,yk=q.y,sl=RIB+q.sr*rc,aw=q.A*sc/2,ww=q.W0*sc/2,
+ th=q.T==='drop'?.5:.34,sn=Math.sin(th),cs=Math.cos(th),Qx=B+aw*cs,Qy=Lb+aw*sn,nw=yk?S_neck()/6:q.nw*sc,b1=dep*.2,slope=q.T==='rag'?0:3.5*dep/22,
+ Yt=yk?Lb+dep+b1:Lb+dep,nd=yk?b1+(q.vee?q.nd*rc:0):q.nd*rc,HN=q.high?7:0,sx=q.T==='set'?q.cross*sc/2:B,X=Math.max(Qx,B+sl*sn+ww*cs)+3,y0=Math.min(0,Lb-sl*cs)-3,y1=Yt+5+HN;
+ const k=Math.min(17,1700/(2*X)),w=Math.round(2*X*k),h=Math.round((y1-y0)*k),c=mk(w,h),x=c.getContext('2d',{willReadFrequently:true});
+ /* upper sleeve outline */
+ const px=v=>(v+X)*k,py=v=>(y1-v)*k;
+ if(!yk){const P=q.T==='rag'?[nw,Yt]:[sx,Yt-slope],cy=P[1]-(q.T==='rag'?dep*.2:1),t=(cy-Qy)/cs;x.beginPath();x.moveTo(px(B-1.5),py(Lb));x.lineTo(px(B),py(Lb));x.lineTo(px(Qx),py(Qy));x.quadraticCurveTo(px(Qx-t*sn),py(cy),px(P[0]),py(P[1]));x.lineTo(px(P[0]-2),py(P[1]));x.lineTo(px((q.T==='set'?sx:B-3)-2),py(Lb));x.closePath();x.fill()}
+ const cap=x.getImageData(0,0,w,h).data;x.clearRect(0,0,w,h);const im=x.createImageData(w,h),d=im.data,fr=v=>v-Math.floor(v),PI=Math.PI;
+ const F=R.front,at=(g,W,H,s,r)=>g[(H-1-cl(r>=H?2*H-1-Math.floor(r):Math.floor(r),0,H-1))*W+cl(Math.floor(s),0,W-1)];
+ let col,sh;const knitAt=(s,r,look)=>{const u=Math.abs(fr(s)-.5)*2,v=r-u*.55+.3,z=fr(v);col=look(s,v);sh=(.72+.28*Math.sin(PI*Math.min(1,u*.9+.08)))*(.84+.16*Math.sin(PI*z))},rib=(s,c=M)=>{col=c;sh=.8+.17*Math.cos(s*PI/2)};
+ const bodyAt=(x,y)=>{if(y<0||Math.abs(x)>B)return 0;const ry=y>Lb&&!yk?y+slope*cl((Math.abs(x)-nw)/(sx-nw),0,1)*((y-Lb)/dep)**2:y;if(y<RIB)return 1;const r=(ry-RIB)/rc;if(r>=F.h&&!yk)return 0;return at(F.g,F.w,F.h,x/sc+F.w/2,r)===255?0:[r]};
+ /* round v of the yoke (0 = join, 1 = neck): starts along the last body and sleeve rows and eases into the neck curve */
+ const aOf=v=>Qx-(Qx-nw)*v**1.5,ring=(ax,v)=>{const t=Math.min(1,ax/aOf(v)),x0=t*Qx;return(1-v)*(Lb+(x0-B+Math.sqrt((x0-B)**2+(v*32)**2))/2*sn/cs)+v*(Yt-b1*Math.sqrt(1-t*t))};
+ /* stitches from the centre front along the join: body, a stretch over the held stitches, sleeve up to its fold */
+ const K=yk?yk.T0/4:0,ms=(q.F*.08+3)*1.7,xb=B-ms*sc,xe=B+ms*sc*cs,sE=Math.max(xb/sc,K-(aw-ms*sc)/sc),join=X=>X<=xb?X/sc:X>=xe?K-(Qx-X)/cs/sc:xb/sc+(sE-xb/sc)*(X-xb)/(xe-xb);
+ const wrap=(i,W)=>{while(i<0)i+=q.P;while(i>=W)i-=q.P;return i},shift=sg=>{const m=mod(sg*K,q.P);return m>q.P/2?m-q.P:m},fold=yk&&q.fold;
+ const edgeLit=ax=>{if(ax<=B)return 1-.3*(ax/B)**6;const e=(ax-B)/cs;return 1-.36*Math.abs(2*e/aw-1)**4-.12*cl(1-e/6,0,1)};
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  const xx=(i+.5)/k-X,ax=Math.abs(xx),y=y1-(j+.5)/k,sg=xx<0?-1:1;let on=false,lit=1;
+  /* neck opening and band */
+  const ny=Yt-y,E=2.2,inN=q.vee?(ny>=0?ax<nw*(1-ny/nd):false):ny>=0&&(ax/nw)**2+(ny/nd)**2<1,backN=ny<0&&(ax/nw)**2+(ny/2.4)**2<1;
+  if(HN){const top=Yt+HN,o=(ax/(nw*.93))**2,lo=Yt-nd*Math.sqrt(Math.max(0,1-(ax/nw)**2)),wide=nw*(1-.07*cl((y-Yt)/2,0,1));
+   if(ax<wide&&y>=lo&&y<=top+1.3*Math.sqrt(Math.max(0,1-o))){on=true;if(o*1.15+((y-top)/1)**2<1){col=NC;sh=.42}else{rib(Math.asin(cl(ax/nw,0,1))*nw*(xx<0?-1:1)/sc,NC);lit=1-.3*(ax/nw)**4-(y>top?.25:0)}}}
+  else if(inN||backN){on=true;const inner=q.vee?ny>=0&&ax<(nw-E)*(1-ny/(nd-E*1.6)):ny>=0&&(ax/(nw-E))**2+(ny/Math.max(1,nd-E))**2<1;
+   if(inner){col=NC;sh=.42+.05*Math.cos(y*2*PI/rc)}else{rib((q.vee?ny:Math.atan2(xx,ny+3)*nw)/sc,NC);lit=backN?.72:1}}
+  if(!on&&yk&&ax<Qx){const vm=Math.min(1,((Qx-ax)/(Qx-nw))**(1/1.5));if(y>=ring(ax,0)&&y<=ring(ax,vm)){let a=0,b=vm;for(let n=0;n<13;n++){const m=(a+b)/2;ring(ax,m)<y?a=m:b=m}
+    const r=a*q.dr,t=Math.min(1,ax/aOf(a)),U=yk.up,ub2=r-yk.h,bi=U.dec.findLastIndex(d=>d<=ub2),n=ub2<0||bi<0?yk.T0:U.count[bi],z=Math.min(1,a/.4),bl=z*z*(3-2*z),f=sg*n/4*((1-bl)*join(t*Qx)/K+bl*(.7*t+.3*Math.asin(t)*2/PI));
+    knitAt(f+(ub2<0?Math.floor(yk.w/2):U.cx),r,(s,v)=>!yk.h||v>=yk.h?at(U.c,12,U.h,mod(Math.floor(s),12),cl(v-yk.h,0,U.h-1)):at(yk.c,yk.w,yk.h,mod(Math.floor(s),yk.w),v));on=true;col=C[col]||col;const m=Math.min(1,a*3);lit=(1-m)*edgeLit(ax)+m*(1-.42*t**5)}}
+  if(!on){const b=bodyAt(xx,y);if(b&&(!yk||y<=ring(ax,0))){on=true;lit=1-.3*(ax/B)**6;if(b===1)rib(xx/sc);else{knitAt(xx/sc+F.w/2,b[0],(s,v)=>{const p=at(F.c,F.w,F.h,s,v);return p});col=C[col]}}}
+  if(!on){const dx=ax-B,dy=y-Lb,e=dx*cs+dy*sn,l=dx*sn-dy*cs;
+   if(l>=0&&l<=sl){const W=aw+(ww-aw)*l/sl;if(e>=0&&e<=W){on=true;const s=fold?q.A/2+sg*(e-W)/sc+shift(sg):q.A/2+sg*(e-W/2)/sc;lit=1-.36*Math.abs(2*e/W-1)**4-.12*cl(1-l/9,0,1)*cl(1-e/6,0,1);if(sl-l<RIB)rib(s);else{knitAt(s,(sl-l-RIB)/rc,(a,v)=>at(q.sc,q.A,q.SH,fold?wrap(Math.floor(a),q.A):a,v));col=C[col]}}}
+   else if(l<0){const m=(j*w+(sg<0?w-1-i:i))*4;if(cap[m+3]>127||(yk&&ax>=B-.1&&e>=0&&y<=ring(ax,0)+.1)){on=true;knitAt(q.A/2+sg*(e-aw/2)/sc,q.sr-l/rc,(a,v)=>at(q.sc,q.A,q.SH,a,v));col=C[col];lit=.96-.3*cl((e-aw*.6)/(aw*.5),0,1)**2;if(bodyAt(ax-.7,y))lit*=.72}}}
+  if(!on)continue;const o=(j*w+i)*4,f=sh*lit*1.12;d[o]=col[0]*f+7;d[o+1]=col[1]*f+6;d[o+2]=col[2]*f+6;d[o+3]=255}
+ x.putImageData(im,0,0);
+ const O=mk(w,h),z=O.getContext('2d');z.fillStyle='#ece5df';z.fillRect(0,0,w,h);z.shadowColor='#0006';z.shadowBlur=w*.02;z.shadowOffsetY=w*.008;z.drawImage(c,0,0);
+ swCache={R,key,c:O};return O}
+const S_neck=()=>SIZES[S.size][6];
+function draw(){
+ const cv=$('cv');if(!R){cv.width=cv.height=1;cv.style.width='0';return}
+ const px=Math.min(2,window.devicePixelRatio||1),ratio=S.sg/S.rg,room=view==='chart'?50:0,avail=Math.max(200,$('wrap').clientWidth-room-2);
+ if(view==='sweater'&&R.sw){const s=sweater(),W=Math.min(s.width,Math.round(avail*px*zoom));cv.width=W;cv.height=Math.round(s.height*W/s.width);cv.style.width=W/px+'px';const x=cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,cv.width,cv.height);$('read').textContent=tr('Front of the sweater in your size, drawn stitch by stitch from the charts.','Genseren forfra i din størrelse, tegnet maske for maske fra diagrammene.');return}
+ let cw=Math.max(view==='knit'?3:2,Math.floor(Math.min(avail*px/R.w,22*px)*zoom));
+ while(cw>2&&R.w*cw*R.h*cw*ratio>14e6)cw--;
+ const ch=view==='chart'?Math.max(1,Math.round(cw*ratio)):cw*ratio,c=view==='chart'?grid(cw,ch,px):knit(cw,ch);
+ cv.width=c.width;cv.height=c.height;cv.style.width=c.width/px+'px';cv.getContext('2d').drawImage(c,0,0);
+ $('read').textContent=view==='knit'?tr('How the finished knitting could look.','Slik kan det ferdige strikketøyet se ut.'):(S.work==='flat'?tr('Start at the bottom right. Odd rows (right side) read right to left, even rows left to right.','Start nederst til høyre. Oddetallspinner (retten) leses fra høyre mot venstre, partallspinner fra venstre mot høyre.'):tr('Start at the bottom right. Read every round right to left.','Start nederst til høyre. Les alle omganger fra høyre mot venstre.'))+''+(R.dec.size?tr(' Red row numbers are decrease rounds.',' Røde tall er felleomganger.'):'')+(cw<9*px?tr(' Zoom in to see the yarn symbols.',' Zoom inn for å se garnsymbolene.'):'')}
+const sizeText=()=>{const c=(R.sw.F*20/S.sg).toFixed(0),n=tr(S.size,S.size.replace('years','år'));return tr(`${n}: ${c} cm chest, ${S.bl} cm to underarm, ${S.sl} cm sleeves`,`${n}: ${c} cm brystvidde, ${S.bl} cm til ermehull, ${S.sl} cm ermer`)};
+function info(){
+ const li=$('tips'),y=$('yarn');li.replaceChildren();y.replaceChildren();if(!R)return;
+ const f=$('facts');f.replaceChildren();const b=document.createElement('b');const q=R.sw;b.textContent=q?q.F*2+tr(' stitches around the body',' masker rundt bolen'):`${R.w} ${tr('stitches','masker')} × ${R.h} ${tr('rows','pinner')}`;f.append(b,document.createElement('br'),q?sizeText():`${+S.cm.toFixed(1)} × ${(R.h/S.rg*10).toFixed(0)} cm`);
+ const st=$('steps');st.replaceChildren();for(const[h,t]of R.steps){const l=document.createElement('li'),e=document.createElement('b');e.textContent=h;l.append(e,document.createElement('br'),t);st.append(l)}$('shapeBox').hidden=!q;
+ const pk=$('piece');pk.replaceChildren(...R.pcs.map((p,i)=>new Option(p.name,i)));pk.value=piece;pieceVis();
+ const tip=t=>{const e=document.createElement('li');e.textContent=t;li.append(e)};
+ if(!R.cut&&S.cut==='auto')tip(tr('No plain background was found around the picture. Try a closer crop, or choose the oval cut-out.','Fant ingen rolig bakgrunn rundt bildet. Prøv et tettere utsnitt, eller velg oval.'));
+ if(S.cut==='keep'&&lay()==='one'&&(S.pat!=='none'||S.bo==='on'))tip(tr('The picture covers the background pattern. Choose a cut-out to let it show.','Bildet dekker mønsteret bak. Velg å fjerne bakgrunnen for å se det.'));
+ if(!q&&lay()==='one'&&R.w<50)tip(tr('Under 50 stitches wide gives little detail. Simple shapes work best at this size.','Under 50 masker i bredden gir få detaljer. Enkle former blir best.'));
+ if(S.tech==='str'&&S.pic!=='no')tip(tr('Stranded charts use at most two yarns in any row, so pictures are simplified. For every colour in the picture, use intarsia.','Mønsterstrikk bruker høyst to garn per omgang, så bildet blir forenklet. Velg intarsia for å få med alle fargene.'));
+ if(S.tech==='str'&&R.float>5)tip(tr(`The longest float runs behind ${R.float} stitches. Catch long floats every 4 or 5 stitches.`,`Det lengste garnhoppet er ${R.float} masker. Fest lange hopp for hver 4. eller 5. maske.`));
+ if(S.tech==='int')tip(tr(`${R.areas} separate colour areas, up to ${R.perRow} colours in a row.`,`${R.areas} separate fargefelt, opptil ${R.perRow} farger på en pinne.`)+(R.areas>60?tr(' Fewer yarns or stronger tidying will leave fewer ends to weave in.',' Færre garn eller mer opprydding gir færre tråder å feste.'):''));
+ if(S.tech==='int'&&S.work==='round')tip(tr('Intarsia is normally knitted flat, because the yarn ends up on the wrong side in the round. For small motifs you can add extra colours afterwards with duplicate stitch (maskesting).','Intarsia strikkes vanligvis frem og tilbake, fordi garnet havner på feil side når du strikker rundt. Små detaljer kan sys på etterpå med maskesting.'));
+ if(R.skip)tip(tr(`${R.skip} of your borders did not fit below the neck. Remove some, or use fewer plain rows.`,`${R.skip} av bordene fikk ikke plass under halsen. Fjern noen, eller bruk færre ensfargede omganger.`));
+ if(!q&&lay()==='one'&&S.bo==='off'&&S.pat==='none'&&R.base.length<S.k)tip(tr(`This picture only needed ${R.base.length} yarns.`,`Dette bildet trengte bare ${R.base.length} garn.`));
+ cols().forEach((c,i)=>{const e=document.createElement('li'),s=document.createElement('div'),k=mk(96,96),x=k.getContext('2d');s.className='sw';x.fillStyle=c;x.fillRect(0,0,96,96);x.strokeStyle=inkOn(c);x.lineWidth=6;sym(x,i,12,12,72,72);
+  const n=document.createElement('input');n.type='color';n.id='yarn'+i;n.value=c;n.setAttribute('aria-label',tr('Change colour of yarn ','Bytt farge på garn ')+LET[i]);const base=R.base[i];
+  n.addEventListener('input',()=>{over[base]=n.value;x.fillStyle=n.value;x.fillRect(0,0,96,96);x.strokeStyle=inkOn(n.value);sym(x,i,12,12,72,72);clearTimeout(n.t);clearTimeout(n.u);n.u=setTimeout(renderBands,150);n.t=setTimeout(draw,120);save()});
+  s.append(k,n);const t=document.createElement('span'),bb=document.createElement('b');bb.textContent=tr('Yarn ','Garn ')+LET[i];t.append(bb,document.createElement('br'),`${tr('about','ca.')} ${R.m[i]} m, ${Math.max(1,Math.round(R.count[i]/R.total*100))}%`);e.append(s,t);y.append(e)})}
+
+/* ---------- border builder ---------- */
+let bandOpen=-1;
+function thumb(b,cols,px){const L=lines(b),c=mk(cols*px,Math.max(1,L.length)*px),x=c.getContext('2d');x.fillStyle=boxHex(b.b);x.fillRect(0,0,c.width,c.height);x.fillStyle=boxHex(b.f);L.forEach((l,y)=>{for(let i=0;i<cols;i++)if(l[i%l.length]==='1')x.fillRect(i*px,y*px,px,px)});return c}
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k);return e};
+function swatches(label,val,cb){const d=el('div',{className:'dots',role:'group','aria-label':label});for(let i=0;i<BOX.length;i++){const b=el('button',{type:'button',title:tr('Yarn ','Garn ')+(i+1),'aria-label':label+' '+(i+1),'aria-pressed':String(i===val)});b.style.background=boxHex(i);b.onclick=()=>cb(i);d.append(b)}return el('div',{className:'f'},el('span',{className:'lb',textContent:label}),d)}
+function changed(){later();renderBands()}
+function renderBands(){
+ const y=$('box');y.replaceChildren(...BOX.map((_,i)=>{const n=el('input',{type:'color',id:'box'+i,value:boxHex(i),'aria-label':tr('Yarn ','Garn ')+(i+1)});n.addEventListener('input',()=>{delete over[norm(boxRaw(i))];S.box[i]=n.value;later()});n.addEventListener('change',renderBands);return el('label',{},n,el('span',{textContent:i?i+1:tr('Main','Hoved')}))}));
+ $('pbBox').replaceChildren(swatches(tr('Background pattern yarn','Garn til bakgrunnsmønster'),S.pb,i=>{S.pb=i;changed()}));
+ const L=$('bands'),n=S.bands.length;L.replaceChildren();
+ for(let i=n-1;i>=0;i--){const b=S.bands[i],nm=b.p==='own'?tr('Own drawing','Egen tegning'):LIB[b.p][tr(0,1)],open=bandOpen===i,li=el('li',{className:open?'open':''});
+  const mv=(d,s,t)=>{const k=el('button',{type:'button',textContent:s,title:t,'aria-label':t+': '+nm,disabled:i+d<0||i+d>=n});k.onclick=()=>{[S.bands[i],S.bands[i+d]]=[S.bands[i+d],S.bands[i]];if(open)bandOpen=i+d;changed()};return k};
+  const th=thumb(b,24,6),tb=el('button',{type:'button',className:'th','aria-expanded':String(open),'aria-label':tr('Edit border ','Endre bord ')+(i+1)+': '+nm},th,el('span',{textContent:`${i+1}. ${nm}`}));tb.onclick=()=>{bandOpen=open?-1:i;renderBands()};
+  const rm=el('button',{type:'button',textContent:'×',title:tr('Remove','Fjern'),'aria-label':tr('Remove','Fjern')+': '+nm});rm.onclick=()=>{S.bands.splice(i,1);bandOpen=-1;changed()};
+  li.append(el('div',{className:'hd'},tb,mv(1,'↑',tr('Move up','Flytt opp')),mv(-1,'↓',tr('Move down','Flytt ned')),rm));
+  if(open){const lib=el('div',{className:'lib',role:'group','aria-label':tr('Pattern','Mønster')});
+   for(const p of[...Object.keys(LIB),'own']){const o=p==='own',k=el('button',{type:'button',title:o?tr('Own drawing','Egen tegning'):LIB[p][tr(0,1)],'aria-pressed':String(b.p===p)},o?el('span',{textContent:tr('Draw','Tegn')}):thumb({...b,p},12,4));k.setAttribute('aria-label',k.title);k.onclick=()=>{if(o&&!b.d||o&&b.p!=='own')b.d=lines(b).map(l=>l.repeat(12/l.length));b.p=p;changed()};lib.append(k)}
+   li.append(lib);
+   if(b.p==='own'){const px=20,g=mk(12*px,b.d.length*px),x=g.getContext('2d');g.className='own';g.setAttribute('role','img');g.setAttribute('aria-label',tr('Drawing grid, 12 stitches wide','Tegnerutenett, 12 masker bredt'));
+    const dr=()=>{b.d.forEach((l,r)=>{for(let c=0;c<12;c++){x.fillStyle=boxHex(l[c]==='1'?b.f:b.b);x.fillRect(c*px,r*px,px,px);x.strokeStyle='#8888';x.strokeRect(c*px+.5,r*px+.5,px-1,px-1)}})};dr();let v=null;
+    const put=e=>{const q=g.getBoundingClientRect(),c=cl(Math.floor((e.clientX-q.left)/q.width*12),0,11),r=cl(Math.floor((e.clientY-q.top)/q.height*b.d.length),0,b.d.length-1);if(v===null)v=b.d[r][c]==='1'?'.':'1';b.d[r]=b.d[r].slice(0,c)+v+b.d[r].slice(c+1);dr();later()};
+    g.addEventListener('pointerdown',e=>{e.preventDefault();g.setPointerCapture(e.pointerId);v=null;put(e)});g.addEventListener('pointermove',e=>{if(v!==null)put(e)});for(const t of['pointerup','pointercancel'])g.addEventListener(t,()=>{if(v!==null){v=null;renderBands()}});
+    li.append(el('p',{className:'note',textContent:tr('Tap or drag to draw. The drawing repeats every 12 stitches.','Trykk eller dra for å tegne. Tegningen gjentas for hver 12. maske.')}),g,stepper(tr('Rows in the drawing','Omganger i tegningen'),b.d.length,1,24,k=>{while(b.d.length<k)b.d.unshift('............');b.d=b.d.slice(-k);changed()}))}
+   li.append(swatches(tr('Pattern colour','Mønsterfarge'),b.f,k=>{b.f=k;changed()}),swatches(tr('Ground colour','Bunnfarge'),b.b,k=>{b.b=k;changed()}),stepper(tr('Plain rows above','Ensfargede omganger over'),b.g,0,12,k=>{b.g=k;changed()}));
+   const cp=el('button',{type:'button',textContent:tr('Copy this border','Kopier borden')});cp.onclick=()=>{S.bands.splice(i+1,0,JSON.parse(JSON.stringify(b)));bandOpen=i+1;changed()};li.append(cp)}
+  L.append(li)}
+ $('noBands').hidden=n>0}
+function stepper(label,v,a,b,cb){const m=el('button',{type:'button',textContent:'−','aria-label':label+' −',disabled:v<=a}),p=el('button',{type:'button',textContent:'+','aria-label':label+' +',disabled:v>=b});m.onclick=()=>cb(v-1);p.onclick=()=>cb(v+1);return el('div',{className:'step'},el('span',{className:'lb',textContent:label}),m,el('b',{textContent:v}),p)}
+$('addBand').onclick=()=>{const l=S.bands.at(-1);S.bands.push({p:'zig',f:l?l.f:1,b:l?l.b:0,g:1});bandOpen=S.bands.length-1;changed()};
+$('sets').addEventListener('change',e=>{if(SETS[e.target.value]){S.bands=JSON.parse(JSON.stringify(SETS[e.target.value]));bandOpen=-1;changed()}e.target.value=''});
+
+/* ---------- language ---------- */
+const NO={'Knitting workshop':'Strikkeverksted','Design a sweater or panel from pictures, borders and patterns, and get charts to print. Your pictures stay on this device.':'Lag gensere og andre strikkeplagg med bilder, border og mønster, og få diagrammer du kan skrive ut. Bildene blir på enheten din.','Language':'Språk',
+'Picture':'Bilde','Choose photo':'Velg bilde','Square':'Kvadrat','Whole picture':'Hele bildet','Sweater':'Genser','Chart':'Diagram','Knitted':'Strikket','Fit':'Tilpass','Part of the sweater':'Del av genseren','Yarn':'Garn','Tap a swatch to change it to a yarn you have. Lengths are rough estimates with 15% spare; buy extra.':'Trykk på en farge for å bytte til garn du har. Garnmengden er et grovt anslag med 15 % ekstra. Kjøp litt mer.',
+'Shaping':'Fellinger og masketall','Calculated from your gauge and standard measurements. Check them against a sweater that fits before you cast on.':'Regnet ut fra strikkefastheten din og standardmål. Sammenlign med en genser som passer, før du legger opp.','Save PDF to print':'Lagre PDF for utskrift','Save as image':'Lagre som bilde',
+'Project':'Prosjekt','Flat panel':'Flatt stykke','Start from':'Utgangspunkt','No picture':'Uten bilde','Size':'Størrelse','4 years':'4 år','8 years':'8 år','Finished chest (cm)':'Brystvidde, ferdig (cm)','Hem to underarm (cm)':'Lengde til ermehull (cm)','Sleeve to underarm (cm)':'Ermelengde (cm)','Shaping (felling)':'Felling','Round yoke (rundfelling)':'Rundfelling','Raglan (raglanfelling)':'Raglanfelling','Set-in sleeves (ermehullsfelling)':'Ermehullsfelling','Straight, no decreases (rett erme)':'Rett erme, uten felling',
+'Raglan decrease':'Raglanfelling','Paired, with 2 stitches between':'To og to, med 2 masker mellom','Centred double (dobbel felling)':'Dobbel felling','Neck':'Hals','Round neck':'Rund hals','V-neck':'V-hals','High neck (høy hals)':'Høy hals','Pattern':'Mønster','Use the picture as':'Bruk bildet som','One big':'Ett stort','A row':'En rad','All over':'Overalt','Width of each picture (cm)':'Bredde på hvert bilde (cm)','Stitches between pictures':'Masker mellom bildene','Around the picture':'Rundt bildet','Remove the background':'Fjern bakgrunnen','Cut out an oval':'Klipp ut en oval','Keep the whole picture':'Behold hele bildet',
+'Background pattern':'Bakgrunnsmønster','None':'Ingen','Lice (lusekofte)':'Lus (lusekofte)','Snow stars':'Snøstjerner','Hearts':'Hjerter','Diamonds':'Diamanter','Zigzag':'Sikksakk','Checks':'Ruter','Stripes':'Striper','Yoke, up to the neck':'Bærestykket opp mot halsen','Background pattern all the way up':'Bakgrunnsmønster helt opp','Mixed borders':'Blandede border','Plain':'Ensfarget','Background pattern yarn':'Garn til bakgrunnsmønster','A yarn from the picture':'Et garn fra bildet','An extra yarn':'Et ekstra garn',
+'Borders, row by row':'Border, rad for rad','Off':'Av','On':'På','Where':'Hvor','Yoke or chest, up to the neck':'Bærestykket, opp mot halsen','Hem and cuffs':'Nederst på bol og ermer','Yoke, hem and cuffs':'Bærestykke, bol og ermer nederst','The whole garment':'Hele plagget','Repeat until the top':'Gjenta til toppen','Load a ready-made set':'Hent et ferdig oppsett','Choose…':'Velg …','Icelandic yoke':'Islandsk bærestykke','Selbu roses':'Selburoser','Spruce forest':'Granskog','+ Add border on top':'+ Legg til bord øverst','Top':'Øverst','Bottom':'Nederst','No borders yet. Add one, or load a ready-made set.':'Ingen border ennå. Legg til en, eller hent et ferdig oppsett.','Tap a border to change it. The bottom one is knitted first.':'Trykk på en bord for å endre den. Den nederste strikkes først.','Yarn box':'Garnkurv',
+'Size and gauge':'Størrelse og strikkefasthet','Custom':'Egendefinert','Cushion, 40 cm':'Pute, 40 cm','Motif, 30 cm':'Motiv, 30 cm','Baby blanket, 80 cm':'Babyteppe, 80 cm','Small motif, 20 cm':'Lite motiv, 20 cm','Finished width (cm)':'Ferdig bredde (cm)','Finished height (cm)':'Ferdig høyde (cm)','Stitches per 10 cm':'Masker per 10 cm','Rows per 10 cm':'Pinner per 10 cm','Colours':'Farger i bildet','Number of yarns':'Antall garn','Brightness':'Lysstyrke','Contrast':'Kontrast','Remove stray stitches':'Fjern løse enkeltmasker','Keep every stitch':'Behold alle masker','Lightly: single stitches':'Litt: enkeltmasker','Medium: patches under 4':'Middels: flekker under 4 masker','Strongly: patches under 10':'Mye: flekker under 10 masker',
+'Knitting':'Strikking','Technique':'Teknikk','Intarsia':'Intarsia','Stranded':'Mønsterstrikk','Worked':'Strikkes','Flat':'Frem og tilbake','In the round':'Rundt','Reset settings':'Nullstill',
+'Your picture, with the crop area marked':'Bildet ditt, med utsnittet markert','Crop area. Arrow keys move it, shift and arrow keys resize it.':'Utsnitt. Piltaster flytter, shift og piltaster endrer størrelse.','View':'Visning','Zoom out':'Zoom ut','Zoom in':'Zoom inn','Chart, scrollable':'Diagram, kan rulles','Knitting chart':'Strikkediagram','Project type':'Type prosjekt'};
+const fixed=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const s=n.data.trim();if(s&&!n.parentElement.closest('script,style,[data-dyn]'))fixed.push([n,s,n.data])}
+ for(const e of document.querySelectorAll('[aria-label]'))fixed.push([e,e.getAttribute('aria-label')])}
+function speak(){document.documentElement.lang=S.lang==='no'?'nb':'en';for(const[n,s,raw]of fixed){const v=S.lang==='no'?NO[s]||s:s;raw===undefined?n.setAttribute('aria-label',v):n.data=raw.replace(s,()=>v)}hint();renderBands()}
+const hint=()=>$('hint').textContent=sample?tr('This fox is a sample. You can also drop or paste a picture. Drag the corners to crop.','Reven er et eksempel. Du kan også dra inn eller lime inn et bilde. Dra i hjørnene for å beskjære.'):tr('Drag the corners to crop. A close crop with a plain background knits best.','Dra i hjørnene for å beskjære. Et tett utsnitt med rolig bakgrunn blir best.');
+
+/* ---------- state ---------- */
+let boxKey='',timer;const later=()=>{clearTimeout(timer);timer=setTimeout(run,120)};
+function run(){clearTimeout(timer);const e=compute();$('facts').textContent=e;$('pdf').disabled=$('png').disabled=!!e;info();draw();save();const k=BOX.map((_,i)=>boxHex(i)).join();if(k!==boxKey){boxKey=k;if(!$('box').contains(document.activeElement))renderBands()}}
+const snap=()=>({S,crop,over,view,photo:sample?null:src.toDataURL('image/jpeg',.85)});
+function save(){try{localStorage.setItem('knit-settings',JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(snap)}
+const NUM=['cm','sg','rg','k','br','ct','mw','gap','hc','chest','bl','sl'],SEL=['bp','top','cut','pat','py','size','shape','neck','dec'],SEG=['tech','work','make','lay','pic','bo','lang'];
+const pieceVis=()=>{$('pieceBox').hidden=!R||R.pcs.length<2||view==='sweater'};
+function vis(){const w=S.make==='sweater',p=S.pic!=='no',bo=S.bo==='on';for(const e of document.querySelectorAll('[data-if]'))e.hidden=!({sw:w,panel:!w,pic:p,nopic:!p&&S.pat!=='none',mw:p&&(w||S.lay!=='one'),rep:p&&S.lay!=='one',hc:!w&&lay()!=='one',cut:p&&(w||S.lay!=='one'||S.pat!=='none'||bo),py:p&&S.pat!=='none',dec:w&&S.shape==='rag',yk:w&&S.shape==='yoke'&&!(bo&&S.bp!=='hem'),bo,bp:bo&&w,loop:bo&&(!w||S.bp==='top'||S.bp==='both'),box:bo||!p})[e.dataset.if];if(!w&&view==='sweater'){view='chart'}$('vChart').checked=view==='chart';$('vKnit').checked=view==='knit';$('vSw').checked=view==='sweater';pieceVis()}
+function show(){for(const i of[...NUM,...SEL,'tidy'])$(i).value=S[i];for(const n of SEG)for(const r of document.getElementsByName(n))r.checked=r.value===S[n];$('loop').checked=S.loop;speak();$('preset').value=['40','30','80','20'].includes(String(S.cm))?S.cm:'';outs();vis()}
+function outs(){for(const i of['k','br','ct'])$(i+'O').textContent=S[i]}
+for(const i of NUM)$(i).addEventListener('input',e=>{const n=e.target,v=n.valueAsNumber;if(!(v>=+n.min&&v<=+n.max))return;S[i]=v;outs();if(i==='cm')$('preset').value=[...$('preset').options].some(o=>+o.value===v)?v:'';later()});
+for(const i of['cm','sg','rg','mw','gap','hc','chest','bl','sl'])$(i).addEventListener('change',e=>{e.target.value=S[i]});
+$('preset').addEventListener('change',e=>{if(+e.target.value){S.cm=+e.target.value;$('cm').value=S.cm;later()}});
+$('tidy').addEventListener('change',e=>{S.tidy=+e.target.value;later()});
+for(const i of SEL)$(i).addEventListener('change',e=>{S[i]=e.target.value;if(i==='size'){[S.chest,S.bl,S.sl]=SIZES[S.size];show()}vis();later()});
+$('loop').addEventListener('change',e=>{S.loop=e.target.checked;later()});
+$('piece').addEventListener('change',e=>{use(+e.target.value);zoom=1;draw()});
+let intK=0;for(const n of SEG)for(const r of document.getElementsByName(n))r.addEventListener('change',()=>{S[n]=r.value;if(n==='make'){piece=0;zoom=1;view=r.value==='sweater'?'sweater':'chart'}
+ if(n==='pic'&&S.pic==='no'){S.bo='on';S.pat='none';S.tech='str';if(S.make==='sweater')S.work='round'}
+ if(n==='pic'||n==='bo'||n==='lang')show();
+ if((n==='lay'||n==='make')&&S.pic!=='no'){S.mw=S.lay==='one'?28:S.lay==='row'?10:8;S.tech=S.lay==='one'?'int':'str';if(S.lay==='one')S.work='flat';else if(S.make==='sweater')S.work='round';if(S.k<4)S.k=4;show()}
+ if(n==='tech'&&S.pic!=='no'&&S.bo==='off'&&S.make==='panel'&&S.lay==='one'&&S.pat==='none'){if(r.value==='str'){intK=S.k;S.k=2}else if(intK)S.k=intK;$('k').value=S.k;outs()}vis();later()});
+for(const r of document.getElementsByName('view'))r.addEventListener('change',()=>{view=r.value;zoom=1;pieceVis();draw();save()});
+$('in').onclick=()=>{zoom=Math.min(12,zoom*1.5);draw()};$('out').onclick=()=>{zoom=Math.max(1,zoom/1.5);draw()};$('fit').onclick=()=>{zoom=1;draw()};
+$('reset').onclick=()=>{S={...fresh(),lang:S.lang};over={};view='sweater';piece=0;bandOpen=-1;show();run()};
+
+/* ---------- photo and crop ---------- */
+function setImage(im,W,H,isSample,cr){const s=Math.min(1,1200/Math.max(W,H));let c=im,w=W,h=H;
+ while(w/2>W*s){const n=mk(Math.round(w/2),Math.round(h/2)),x=n.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n.width,n.height);x.drawImage(c,0,0,n.width,n.height);c=n;w=n.width;h=n.height}
+ src.width=Math.max(1,Math.round(W*s));src.height=Math.max(1,Math.round(H*s));sx.fillStyle='#fff';sx.fillRect(0,0,src.width,src.height);sx.imageSmoothingQuality='high';sx.drawImage(c,0,0,src.width,src.height);
+ sample=isSample;crop=cr||{x:0,y:0,w:1,h:1};hint();box()}
+function load(url,cr){return new Promise((ok,no)=>{const im=new Image;im.onload=()=>{setImage(im,im.naturalWidth,im.naturalHeight,false,cr);ok()};im.onerror=no;im.src=url})}
+async function take(f){$('err').textContent='';if(!f)return;const u=URL.createObjectURL(f);try{await load(u);over={};zoom=1;run()}catch{$('err').textContent=tr('That file could not be opened as a picture. Try a JPEG or PNG.','Filen kunne ikke åpnes som bilde. Prøv JPEG eller PNG.')}finally{URL.revokeObjectURL(u)}}
+$('file').addEventListener('change',e=>{take(e.target.files[0]);e.target.value=''});
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drop')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drop')});
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drop');take(e.dataTransfer.files[0])});
+addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f)take(f)});
+function box(){Object.assign($('crop').style,{left:crop.x*100+'%',top:crop.y*100+'%',width:crop.w*100+'%',height:crop.h*100+'%'})}
+const MIN=.08;
+let drag=null;
+$('crop').addEventListener('pointerdown',e=>{e.preventDefault();$('crop').focus({preventScroll:true});$('crop').setPointerCapture(e.pointerId);drag={c:e.target.dataset.c||'',x:e.clientX,y:e.clientY,o:{...crop}}});
+$('crop').addEventListener('pointermove',e=>{if(!drag)return;const r=src.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width,dy=(e.clientY-drag.y)/r.height,o=drag.o,c=drag.c;
+ if(!c){crop.x=cl(o.x+dx,0,1-o.w);crop.y=cl(o.y+dy,0,1-o.h)}
+ else{let l=o.x,t=o.y,R2=o.x+o.w,b=o.y+o.h;if(c[1]==='w')l=cl(l+dx,0,R2-MIN);else R2=cl(R2+dx,l+MIN,1);if(c[0]==='n')t=cl(t+dy,0,b-MIN);else b=cl(b+dy,t+MIN,1);crop={x:l,y:t,w:R2-l,h:b-t}}
+ box();later()});
+for(const t of['pointerup','pointercancel'])$('crop').addEventListener(t,()=>{if(drag){drag=null;later()}});
+$('crop').addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();
+ if(e.shiftKey){crop.w=cl(crop.w+d[0]*.02,MIN,1-crop.x);crop.h=cl(crop.h+d[1]*.02,MIN,1-crop.y)}else{crop.x=cl(crop.x+d[0]*.02,0,1-crop.w);crop.y=cl(crop.y+d[1]*.02,0,1-crop.h)}box();later()});
+$('full').onclick=()=>{crop={x:0,y:0,w:1,h:1};box();run()};
+$('square').onclick=()=>{const W=crop.w*src.width,H=crop.h*src.height,m=Math.min(W,H),w=m/src.width,h=m/src.height;crop={x:crop.x+(crop.w-w)/2,y:crop.y+(crop.h-h)/2,w,h};box();run()};
+
+/* ---------- saving ---------- */
+const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function saveFile(blob,filename){
+ if(window.claude?.use){const d=await dl;if(!d){$('msg').textContent=tr('Saving is not available in this view. Open the page on claude.ai while signed in.','Lagring virker ikke i denne visningen. Åpne siden på claude.ai mens du er logget inn.');return}
+  try{await d.save({filename,data:blob});$('msg').textContent=tr('Saved ','Lagret ')+filename+'.'}catch{$('msg').textContent=tr('The file was not saved. Press the button to try again.','Filen ble ikke lagret. Trykk på knappen for å prøve igjen.')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);$('msg').textContent=tr('Saved ','Lagret ')+filename+'.'}
+const busy=async(b,f)=>{b.disabled=true;$('msg').textContent=tr('Preparing the file…','Lager filen …');await new Promise(r=>setTimeout(r,30));try{await f()}catch(e){console.error(e);$('msg').textContent=tr('The file could not be made. Check your connection and try again.','Filen kunne ikke lages. Sjekk nettet og prøv igjen.')}b.disabled=!R};
+$('png').onclick=e=>busy(e.currentTarget,async()=>{if(view==='sweater'&&R.sw){await saveFile(await new Promise(r=>sweater().toBlob(r,'image/png')),tr('sweater.png','genser.png'));return}let cw=22;while(cw>4&&R.w*cw*R.h*cw*S.sg/S.rg>14e6)cw--;const c=grid(cw,Math.max(1,Math.round(cw*S.sg/S.rg)),1);await saveFile(await new Promise(r=>c.toBlob(r,'image/png')),tr('knitting-chart.png','strikkediagram.png'))});
+const lib=()=>window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('jsPDF did not load'))};document.head.append(s)});
+function makePdf(){
+ const C=cols(),I=C.map(inkOn),q=R.sw,D=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),M=14,keep=piece;
+ const pen={beginPath(){},moveTo(a,b){this.a=a;this.b=b},lineTo(a,b){D.line(this.a,this.b,a,b);this.a=a;this.b=b},stroke(){}};
+ const T=(t,x,y,s=10,o={})=>{D.setFontSize(s);D.text(String(t),x,y,o)},bold=(t,x,y,s)=>{D.setFont('helvetica','bold');T(t,x,y,s);D.setFont('helvetica','normal')};
+ let y=0;const room=n=>{if(y+n>283){D.addPage();y=20}},para=(t,w=182)=>{D.setFontSize(10);for(const l of D.splitTextToSize(t,w)){room(5);T(l,M,y,10);y+=5}};
+ /* chart tiles: whole tens so pages are easy to join; stitch 1 is bottom right */
+ const cw=3.4,ch=cw*S.sg/S.rg,tw=50,th=Math.max(10,Math.floor(245/ch/10)*10);
+ bold(q?tr('Sweater pattern','Genseroppskrift'):tr('Knitting chart','Strikkediagram'),M,22,22);
+ T(q?tr('Size ','Størrelse ')+sizeText():`${R.w} ${tr('stitches','masker')} x ${R.h} ${tr('rows','pinner')}, ${+S.cm.toFixed(1)} x ${(R.h/S.rg*10).toFixed(0)} cm`,M,31,12);
+ T(tr(`Gauge: ${S.sg} stitches and ${S.rg} rows to 10 cm in stockinette. ${S.tech==='int'?'Intarsia':'Stranded'}, worked ${S.work==='flat'?'flat':'in the round'}.`,`Strikkefasthet: ${S.sg} masker og ${S.rg} pinner på 10 cm glattstrikk. ${S.tech==='int'?'Intarsia':'Mønsterstrikk'}, strikkes ${S.work==='flat'?'frem og tilbake':'rundt'}.`),M,38);
+ const pc=Math.max(3,Math.min(10,Math.floor(1200/R.w)));let pv=q?sweater():knit(pc,pc*S.sg/S.rg);const k=Math.min(q?150/pv.width:120/pv.width,115/pv.height);D.addImage(pv.toDataURL('image/jpeg',.88),'JPEG',M,45,pv.width*k,pv.height*k);
+ y=45+pv.height*k+12;bold(tr('Yarn','Garn'),M,y,13);y+=4;
+ C.forEach((c,i)=>{const X=M+(i%2)*92,Y=y+Math.floor(i/2)*11;D.setFillColor(c);D.setDrawColor(90);D.setLineWidth(.2);D.rect(X,Y,8,8,'FD');D.setDrawColor(I[i]);D.setLineWidth(.4);sym(pen,i,X,Y,8,8);T(tr(`Yarn ${LET[i]}: about ${R.m[i]} m`,`Garn ${LET[i]}: ca. ${R.m[i]} m`),X+11,Y+5.3)});
+ y+=Math.ceil(C.length/2)*11+7;
+ if(q){bold(tr('Shaping','Fellinger og masketall'),M,y,13);y+=7;for(const[h,t]of R.steps){room(12);bold(h,M,y,10);y+=5;para(t);y+=2}para(tr('The numbers come from your gauge and standard measurements. Check them against a sweater that fits before you cast on.','Tallene er regnet ut fra strikkefastheten din og standardmål. Sammenlign med en genser som passer, før du legger opp.'));y+=5;room(30)}
+ bold(tr('How to read the charts','Slik leser du diagrammene'),M,y,13);y+=6;
+ if(!q)para(tr(`Cast on ${R.w} stitches${S.work==='flat'?', plus any edge stitches you want':' for the motif, plus the rest of your round'}.`,`Legg opp ${R.w} masker${S.work==='flat'?', pluss kantmasker om du vil':' til motivet, pluss resten av omgangen'}.`));
+ para((S.work==='flat'?tr('Each square is one stitch. Start at the bottom right. Knit odd rows from right to left; purl even rows from left to right.','Hver rute er én maske. Start nederst til høyre. Strikk oddetallspinner rett fra høyre mot venstre, og partallspinner vrang fra venstre mot høyre.'):tr('Each square is one stitch. Start at the bottom right. Read every round from right to left.','Hver rute er én maske. Start nederst til høyre. Les alle omganger fra høyre mot venstre.'))+(q?tr(' Charts start after the ribbing. Red row numbers are decrease rounds. The back follows the front chart',' Diagrammene starter etter vrangborden. Røde tall er felleomganger. Bakstykket strikkes som forstykket')+(lay()==='one'?tr(', without the picture and',', uten bildet og'):'')+tr(' without the front neck opening.',' uten halsåpningen foran.'):''));
+ para(tr('Large charts continue over several pages, starting with the bottom right corner. Bold lines mark every 10. Yarn lengths are rough estimates with 15% spare: knit a gauge swatch first and buy extra.','Store diagrammer går over flere sider og starter nederst til høyre. Tykke streker markerer hver 10. maske og omgang. Garnmengden er et grovt anslag med 15 % ekstra: strikk en prøvelapp først, og kjøp litt mer.'));
+ R.pcs.forEach((p,pi)=>{use(pi);const{w,h,g}=R,nx=Math.ceil(w/tw),ny=Math.ceil(h/th);
+ for(let b=0;b<ny;b++)for(let a=0;a<nx;a++){D.addPage();
+  const s0=a*tw,s1=Math.min(w,s0+tw),r0=b*th,r1=Math.min(h,r0+th),W=(s1-s0)*cw,H=(r1-r0)*ch,X0=(210-W)/2,Y0=22;
+  D.setTextColor(0);T(tr(`${p.name}: rows ${r0+1} to ${r1}, stitches ${s0+1} to ${s1}`,`${p.name}: omgang ${r0+1} til ${r1}, maske ${s0+1} til ${s1}`),M,14,11);T(tr(`Part ${b*nx+a+1} of ${nx*ny}`,`Del ${b*nx+a+1} av ${nx*ny}`),196,14,9,{align:'right'});
+  const at=(s,r)=>g[(h-1-r)*w+(w-1-s)],X=s=>X0+W-(s-s0+1)*cw,Y=r=>Y0+H-(r-r0+1)*ch;
+  for(let r=r0;r<r1;r++)for(let s=s0;s<s1;){let e=s+1;const v=at(s,r);while(e<s1&&at(e,r)===v)e++;D.setFillColor(C[v]||'#ffffff');D.rect(X(e-1),Y(r),(e-s)*cw,ch,'F');s=e}
+  D.setLineWidth(.22);for(let i=1;i<C.length;i++){D.setDrawColor(I[i]);for(let r=r0;r<r1;r++)for(let s=s0;s<s1;s++)if(at(s,r)===i)sym(pen,i,X(s),Y(r),cw,ch)}
+  for(const big of[false,true]){D.setDrawColor(big?0:120);D.setLineWidth(big?.35:.08);
+   for(let s=s0;s<=s1;s++)if((s%10===0||s===w)===big)D.line(X(s-1),Y0,X(s-1),Y0+H);
+   for(let r=r0;r<=r1;r++)if((r%10===0||r===h)===big)D.line(X0,Y(r-1),X0+W,Y(r-1))}
+  if(g.includes(255)){const no=(s,r)=>s<0||r<0||s>=w||r>=h||at(s,r)===255;D.setFillColor('#ffffff');for(let r=r0;r<r1;r++)for(let s=s0;s<s1;s++)if(no(s,r)){let e=s+1;while(e<s1&&no(e,r))e++;D.rect(X(e-1)-(e===s1?.3:0),Y(r)-.2,(e-s)*cw+(e===s1?.3:0)+(s===s0?.3:0),ch+.4,'F');s=e-1}
+   D.setDrawColor(0);D.setLineWidth(.35);for(let r=r0;r<r1;r++)for(let s=s0;s<s1;s++)if(!no(s,r)){const a=X(s),b=Y(r);if(no(s+1,r))D.line(a,b,a,b+ch);if(no(s-1,r))D.line(a+cw,b,a+cw,b+ch);if(no(s,r+1))D.line(a,b,a+cw,b);if(no(s,r-1))D.line(a,b+ch,a+cw,b+ch)}}
+  for(let r=r0+1;r<=r1;r++){const left=S.work==='flat'&&r%2===0;D.setTextColor(R.dec.has(r)?200:0,0,0);T(r,left?X0-1:X0+W+1,Y(r-1)+ch/2,Math.min(6,ch*2.6),{align:left?'right':'left',baseline:'middle'})}
+  D.setTextColor(0);for(let s=s0+1;s<=s1;s++)if(s%10===0||s===s0+1)T(s,X(s-1)+cw/2,Y0+H+3.5,6.5,{align:'center'})}});
+ use(keep);return D.output('blob')}
+$('pdf').onclick=e=>busy(e.currentTarget,async()=>{await lib();await saveFile(makePdf(),tr('knitting-pattern.pdf','strikkeoppskrift.pdf'))});
+
+/* ---------- sample picture and header band ---------- */
+function fox(){const c=mk(800,800),x=c.getContext('2d'),p=(f,...a)=>{x.fillStyle=f;x.beginPath();x.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=4)x.quadraticCurveTo(a[i],a[i+1],a[i+2],a[i+3]);x.fill()},o=(f,a,b,r,s=r)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,r,s,0,0,7);x.fill()};
+ x.fillStyle='#2f6f78';x.fillRect(0,0,800,800);
+ p('#c9551f',150,330,120,160,170,70,290,110,360,230,440,230,440,230,510,110,630,70,680,160,650,330,720,470,600,570,480,700,400,720,320,700,200,570,80,470,150,330);
+ p('#33211d',185,270,160,180,185,125,250,160,290,225,220,230,185,270);p('#33211d',615,270,640,180,615,125,550,160,510,225,580,230,615,270);
+ p('#f4e6d3',400,720,320,700,200,570,120,500,135,420,260,400,340,520,370,570,400,570,430,570,460,520,540,400,665,420,680,500,600,570,480,700,400,720);
+ o('#33211d',290,420,30,36);o('#33211d',510,420,30,36);o('#33211d',400,655,50,38);
+ setImage(c,800,800,true)}
+{const m=['....1.......1....','...111.....111...','..11.11...11.11..','.11...11.11...11.','11..1..111..1..11','.11...11.11...11.','..11.11...11.11..','...111.....111...','....1.......1....'],c=mk(16*4,13*4),x=c.getContext('2d');x.fillStyle='#fff';
+ const v=(X,Y)=>{x.beginPath();x.moveTo(X*4,Y*4);x.lineTo(X*4+2,Y*4+1.6);x.lineTo(X*4+4,Y*4);x.lineTo(X*4+4,Y*4+2.6);x.lineTo(X*4+2,Y*4+4.2);x.lineTo(X*4,Y*4+2.6);x.fill()};
+ for(let X=0;X<16;X++){if(X%2)v(X,0);v(X,12);for(let Y=0;Y<9;Y++)if(m[Y][X]==='1')v(X,Y+2)}$('band').style.backgroundImage=`url(${c.toDataURL()})`}
+
+async function start(d){
+ try{const s=JSON.parse(localStorage.getItem('knit-settings'));if(s)S={...fresh(),...s}}catch{}
+ fox();if(d?.S){S={...fresh(),...d.S};over=d.over||{};view=d.view||view;if(d.photo)try{await load(d.photo,d.crop)}catch{}else if(d.crop){crop=d.crop;box()}}
+ show();run();
+ let lw=0;const ro=new ResizeObserver(()=>{const w=$('wrap').clientWidth;if(Math.abs(w-lw)>20){lw=w;draw()}});ro.observe($('wrap'))}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
