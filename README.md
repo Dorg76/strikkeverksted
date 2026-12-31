@@ -6,11 +6,9 @@ A knitting pattern designer in Norwegian and English. Design a sweater, vest, ca
 - Pictures: your own or a sample, as a square, a circle or without background
 - Names and short texts, on the front, the back or both
 - Borders stacked row by row: patterns, own drawings, plain rows, text or pictures
-- Knit and purl textures, cables and lace
+- Knit and purl textures, cables and lace, placed where they are usually knitted or where you choose
 - Round yoke, raglan, set-in sleeves or straight shoulders
 - Body knitted in one piece in the round, from the bottom up, or from the top down for round yoke, raglan and hats
-- See the garment on a drawn figure
-- Yarn that fits the gauge, with a link to the supplier. Type in a price per ball to see the total
 - Charts in colour or with symbols, and a PDF to print
 - Pictures stay on your device
 
