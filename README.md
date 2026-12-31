@@ -14,6 +14,8 @@ A knitting pattern designer in Norwegian and English. Design a sweater, vest, ca
 
 ## Run it
 
+Use it online: https://dorg76.github.io/strikkeverksted/
+
 The whole app is one file with no build step: open `index.html` in a browser.
 
 Saving as PDF needs an internet connection, because the PDF library is loaded when you press the button.
