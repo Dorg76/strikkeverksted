@@ -16,6 +16,8 @@ A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt,
 - Socks with four heels and three toes, mittens with two thumbs and two tips
 - Body knitted in one piece in the round, from the bottom up, or from the top down for round yoke, raglan, hats and socks
 - Charts in colour or with symbols, and a PDF to print
+- Save the choices as a project file, or share them as a link or a QR code in the PDF, without an account
+- An AI assistant can edit the project file with the guide in [skill/SKILL.md](skill/SKILL.md)
 - Pictures stay on your device
 
 ## Run it

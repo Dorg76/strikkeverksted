@@ -117,6 +117,7 @@ small,.note{font-size:14px;color:var(--soft)}
 #fromRest{display:flex;flex-wrap:wrap;gap:8px;padding:14px clamp(16px,3.4vw,52px) 0}#fromRest button{background:light-dark(#fff9,#0004);border-radius:22px}
 @media(max-width:860px){#vcol #fromRest:not([hidden])+#view{height:auto}#fromRest button{flex:1 1 auto;padding:0 10px;font-size:15px}#rest{grid-template-columns:minmax(0,1fr)}#rForm{padding:18px 16px 28px}#finds{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.find canvas{height:130px;padding:10px}.find>:not(canvas){margin-inline:10px}.find b{font-size:15px}}
 @media(max-width:700px){.hd1{flex-wrap:wrap;gap:8px 12px}.pages{order:3;flex:1 0 100%;margin:0}.pages button{flex:1;padding:0 8px}}
+#io{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:16px 18px 18px;border:0;border-radius:16px;background:var(--bg);color:var(--ink)}#io::backdrop{background:#0006}#io .edh+h3{border:0;margin-top:6px;padding-top:6px}#io .note{margin:0 0 10px}#io .row button{flex:1 1 150px}#ioLink{margin-bottom:8px;font-size:14px;text-overflow:ellipsis}#io .row+.note{margin-top:12px}#ioMsg{margin:10px 0 0;font-weight:600}#ioMsg:empty,#opened:empty{display:none}#opened{flex:1 0 100%;margin:0;font-weight:600;overflow-wrap:anywhere}#openF{margin-top:18px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -236,10 +237,11 @@ small,.note{font-size:14px;color:var(--soft)}
 <div class="f" data-if="side"><label for="tside">Where|Hvor</label><select id="tside" data-dyn></select></div></div>
 </div></details>
 
+<button type="button" id="openF" class="wide">Open a project file|Åpne prosjektfil</button>
 <button type="button" id="reset" class="wide" data-dyn></button>
 </section>
 
-<div id="vcol"><div id="fromRest" hidden><button type="button" id="restBack">← Back to the designs|← Tilbake til forslagene</button><button type="button" id="restUndo">Get my previous project back|Hent tilbake forrige prosjekt</button></div><section id="view" class="prev" aria-label="Preview|Forhåndsvisning">
+<div id="vcol"><div id="fromRest" hidden><p id="opened" role="status" data-dyn></p><button type="button" id="restBack">← Back to the designs|← Tilbake til forslagene</button><button type="button" id="restUndo">Get my previous project back|Hent tilbake forrige prosjekt</button></div><section id="view" class="prev" aria-label="Preview|Forhåndsvisning">
 <div class="vh"><div><h2 id="name" data-dyn></h2><p id="facts" aria-live="polite"></p></div>
 <div class="bar"><fieldset class="seg" aria-label="View|Visning"><div><label><input type="radio" name="view" id="vPrev" value="prev">Preview|Resultat</label><label><input type="radio" name="view" id="vCol" value="col">Colour chart|Farger</label><label><input type="radio" name="view" id="vSym" value="sym">Symbol chart|Tegn</label></div></fieldset>
 <div class="row zoom"><button type="button" id="turn" data-dyn></button><button type="button" id="out" aria-label="Zoom out|Zoom ut">−</button><button type="button" id="fit">Fit|Tilpass</button><button type="button" id="in" aria-label="Zoom in|Zoom inn">+</button></div></div></div>
@@ -248,7 +250,7 @@ small,.note{font-size:14px;color:var(--soft)}
 <p class="note" id="read" data-dyn></p>
 <ul id="warn" class="list" role="status" data-dyn></ul>
 <details id="tipBox" hidden><summary><span id="tipN" data-dyn></span></summary><ul id="tips" class="list" data-dyn></ul></details>
-<div class="ft"><ul id="yarn" aria-label="Yarn|Garn" data-dyn></ul><div class="row"><button type="button" id="png">Save picture|Lagre bilde</button><button type="button" id="pdf">Save the pattern as PDF|Lagre oppskriften som PDF</button></div></div>
+<div class="ft"><ul id="yarn" aria-label="Yarn|Garn" data-dyn></ul><div class="row"><button type="button" id="png">Save picture|Lagre bilde</button><button type="button" id="ioB">Save and share|Lagre og del</button><button type="button" id="pdf">Save the pattern as PDF|Lagre oppskriften som PDF</button></div></div>
 <p id="msg" role="status"></p>
 </section></div>
 <section id="result">
@@ -258,6 +260,15 @@ small,.note{font-size:14px;color:var(--soft)}
 <div class="f" style="max-width:300px"><label for="sheet">Charts in the PDF|Diagrammer i PDF-en</label><select id="sheet"><option value="both">Colours and symbols|Farger og tegn</option><option value="col">Colours only|Bare farger</option><option value="sym">Symbols only, black and white|Bare tegn, svart-hvitt</option></select><label class="ck"><input type="checkbox" id="fullc">Add full charts of every piece|Ta med hele diagrammer av hver del</label></div>
 </section>
 <dialog id="yc" aria-labelledby="ycH"><div class="edh"><h2 id="ycH" data-dyn></h2><button type="button" id="ycX">Close|Lukk</button></div><div id="ycB" data-dyn></div></dialog>
+<dialog id="io" aria-labelledby="ioH"><div class="edh"><h2 id="ioH">Save and share|Lagre og del</h2><button type="button" id="ioX">Close|Lukk</button></div>
+<h3>Share a link|Del en lenke</h3><p class="note">Opens the same design for the one who gets it, ready to change. No account needed. The choices are in the link itself and are not stored anywhere.|Åpner samme plagg hos den som får den, klart til å endres. Ingen bruker trengs. Valgene ligger i selve lenken og lagres ikke noe sted.</p>
+<p class="note" id="ioPicN" hidden>Your own picture does not fit in the link. Use the file to take it along.|Ditt eget bilde får ikke plass i lenken. Bruk filen hvis det skal være med.</p>
+<input type="text" id="ioLink" readonly aria-label="Link|Lenke"><div class="row"><button type="button" id="ioCopy" class="main">Copy link|Kopier lenke</button><button type="button" id="ioShare">Share …|Del …</button></div>
+<h3>Keep as a file|Ta vare på som fil</h3><p class="note">A small file with all your choices. Open it again here whenever you like.|En liten fil med alle valgene dine. Du kan åpne den igjen her når du vil.</p>
+<label class="ck" id="ioPicL" hidden><input type="checkbox" id="ioPic" checked>Include my picture|Ta med bildet mitt</label>
+<div class="row"><button type="button" id="ioSave" class="main">Save project file|Lagre prosjektfil</button><button type="button" id="ioOpen">Open a project file|Åpne prosjektfil</button></div>
+<p class="note">The file can also be edited by an AI assistant. It has a link to a guide that explains every choice.|Filen kan også redigeres av en KI-assistent. Den har en lenke til en veiledning som forklarer alle valgene.</p>
+<p id="ioMsg" role="status" data-dyn></p></dialog><input type="file" id="inFile" accept=".json,application/json" hidden>
 <dialog id="ed" aria-labelledby="edH"><div class="edh"><h2 id="edH">Edit the picture|Rediger bildet</h2><button type="button" id="edOk" class="main">Done|Ferdig</button></div>
 <div id="edW"><canvas id="edC" role="img" aria-label="The picture, one square per stitch|Bildet, én rute per maske"></canvas></div>
 <div class="edt"><div id="edP" role="group" aria-label="Colour|Farge" data-dyn></div>
@@ -1625,7 +1636,7 @@ $('turn').onclick=()=>{turnedView=!turnedView;draw()};
 $('in').onclick=()=>{zoom=Math.min(12,zoom*1.5);draw()};$('out').onclick=()=>{zoom=Math.max(1,zoom/1.5);draw()};$('fit').onclick=()=>{zoom=1;draw()};
 let sure=0;function resetText(on){clearTimeout(sure);sure=on?setTimeout(()=>resetText(false),5000):0;$('reset').textContent=on?tr('Press again to reset everything','Trykk en gang til for å nullstille'):tr('Reset everything','Nullstill alt')}
 $('prevMade').onclick=()=>{made.pop();conjure(made.at(-1))};
-$('reset').onclick=()=>{if(!sure)return resetText(true);resetText(false);S={...fresh(),lang:S.lang};over={};view='prev';piece=0;zoom=1;turnedView=false;bandOpen=-1;pick(S.smp);show();run();restBar()};
+$('reset').onclick=()=>{if(!sure)return resetText(true);resetText(false);S={...fresh(),lang:S.lang};over={};view='prev';piece=0;zoom=1;turnedView=false;bandOpen=-1;opened='';pick(S.smp);show();run();restBar()};
 /* keep the pressed heading where it was when the menu above it closes */
 for(const h of document.querySelectorAll('#menu>details>summary'))h.addEventListener('click',()=>{const y=h.getBoundingClientRect().top,fix=()=>{const d=h.getBoundingClientRect().top-y,m=$('menu');if(Math.abs(d)>1)(getComputedStyle(m).overflowY==='auto'?m:window).scrollBy(0,d)};for(const d of document.querySelectorAll('#menu>details[open]'))if(d!==h.parentElement)d.open=false;fix();requestAnimationFrame(()=>{fix();requestAnimationFrame(fix)})});
 /* only one menu open at a time, also in browsers without exclusive details */
@@ -1639,7 +1650,7 @@ function setImage(im,W,H,isSample,cr){const s=Math.min(1,1200/Math.max(W,H));let
  src.width=Math.max(1,Math.round(W*s));src.height=Math.max(1,Math.round(H*s));sx.fillStyle='#fff';sx.fillRect(0,0,src.width,src.height);sx.imageSmoothingQuality='high';sx.drawImage(c,0,0,src.width,src.height);
  if(!isSample)picId=Math.random().toString(36).slice(2);sample=isSample;crop=cr||{x:0,y:0,w:1,h:1};picVer++;box()}
 function load(url,cr){return new Promise((ok,no)=>{const im=new Image;im.onload=()=>{setImage(im,im.naturalWidth,im.naturalHeight,false,cr);ok()};im.onerror=no;im.src=url})}
-async function take(f){$('err').textContent='';if(!f)return;const u=URL.createObjectURL(f);try{await load(u);over={};zoom=1;if(S.pic==='no'&&!picBand()){S.pic='yes';S.tech='int';if(FLAT[S.make])S.work='flat';show()}menus();renderBands();run()}catch{$('err').textContent=tr('That file could not be opened as a picture. Try a JPEG or PNG.','Filen kunne ikke åpnes som bilde. Prøv JPEG eller PNG.')}finally{URL.revokeObjectURL(u)}}
+async function take(f){$('err').textContent='';if(!f)return;if(/\.json$/i.test(f.name)||f.type==='application/json')return openFile(f);const u=URL.createObjectURL(f);try{await load(u);over={};zoom=1;if(S.pic==='no'&&!picBand()){S.pic='yes';S.tech='int';if(FLAT[S.make])S.work='flat';show()}menus();renderBands();run()}catch{$('err').textContent=tr('That file could not be opened as a picture. Try a JPEG or PNG.','Filen kunne ikke åpnes som bilde. Prøv JPEG eller PNG.')}finally{URL.revokeObjectURL(u)}}
 $('file').addEventListener('change',e=>{take(e.target.files[0]);e.target.value=''});
 addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drop')});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drop')});
@@ -1694,7 +1705,7 @@ const lib=()=>window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=docum
 /* ---------- PDF: each pattern drawn once, with a name the text refers to ---------- */
 function makePdf(){return pdfOf(R.kn)}
 function pdfOf(R){
- const C=cols(),bw=S.sheet==='sym',I=C.map(bw?()=>'#000000':inkOn),flatK=S.work==='flat'&&S.make!=='hat'&&S.make!=='mitt'&&S.make!=='sock',dn=!!R.down,D=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),M=14,RT=S.sg/S.rg,keep=piece;
+ const C=cols(),bw=S.sheet==='sym',I=C.map(bw?()=>'#000000':inkOn),flatK=S.work==='flat'&&S.make!=='hat'&&S.make!=='mitt'&&S.make!=='sock',dn=!!R.down,D=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),M=14,RT_=196,RT=S.sg/S.rg,keep=piece;
  const pen={beginPath(){},moveTo(a,b){this.a=a;this.b=b},lineTo(a,b){D.line(this.a,this.b,a,b);this.a=a;this.b=b},stroke(){}};
  const T=(t,x,y,s=10,o={})=>{D.setFontSize(s);D.text(String(t).replace(/[–−]/g,'-'),x,y,o)},bold=(t,x,y,s,o)=>{D.setFont('helvetica','bold');T(t,x,y,s,o);D.setFont('helvetica','normal')};
  let y=0;const page=(l='p')=>{D.addPage('a4',l);y=20},room=n=>{if(y+n>283)page()},para=(t,w=182)=>{D.setFontSize(10);for(const l of D.splitTextToSize(String(t).replace(/[–−]/g,'-'),w)){room(5);T(l,M,y,10);y+=5}},head=(t,n=20)=>{room(n);bold(t,M,y,13);y+=7},sub=(t,n=13)=>{room(n);bold(t,M,y,10);y+=5};
@@ -1829,6 +1840,8 @@ function pdfOf(R){
  if(R.kind==='sock'){sub(tr('Stitch counts at the toe, for the front and for the back','Masketall i tåen, på forsiden og på baksiden'),45);y+=3;countTable(fr,zf)}
  if(R.kind==='mitt'){sub(tr('Stitch counts at the tip, for the back of the hand and for the palm','Masketall i toppen, på håndbaken og på håndflaten'),45);y+=3;countTable(fr,zf)}
  para(tr('The numbers come from your gauge and standard measurements. Knit a gauge swatch first, and compare the measurements with something that fits. Yarn amounts are rough estimates'+(S.spare?` with ${S.spare}% extra.`:', with nothing extra.'),'Tallene er regnet ut fra strikkefastheten din og standardmål. Strikk en prøvelapp først, og sammenlign målene med noe som passer. Garnmengden er et grovt anslag'+(S.spare?` med ${S.spare} % påslag.`:', uten påslag.')));
+ if(pdfLink){const M_=pdfLink.length<1200?qr(pdfLink):null,z=M_?46:0;y+=4;room(z+12);if(M_){const u=z/M_.length;D.setFillColor(0,0,0);M_.forEach((l,j)=>{for(let i=0;i<l.length;i++)if(l[i]){let e=i;while(l[e+1])e++;D.rect(M+i*u,y+j*u,(e-i+1)*u+.01,u+.01,'F');i=e}})}
+  const X=M+(z?z+8:0),y0=y+(z?8:4),W=RT_-X;bold(tr('Open and change this design','Åpne og endre dette plagget'),X,y0,11);D.setFontSize(10);const t=D.splitTextToSize((M_?tr('Scan the code with the camera on your phone, or press the line below on a screen. ','Skann koden med kameraet på telefonen, eller trykk på linjen under på en skjerm. '):tr('Press the line below on a screen. ','Trykk på linjen under på en skjerm. '))+(ownPic()?tr('Your own picture is not included.','Ditt eget bilde følger ikke med.'):''),W);t.forEach((l,i)=>T(l,X,y0+6+i*5,10));const yl=y0+8+t.length*5;D.setTextColor(168,30,43);T(tr('Open the design','Åpne plagget'),X,yl,10);D.link(X,yl-4,40,6,{url:pdfLink});D.setTextColor(0);y+=Math.max(z,yl-y)+6}
 
  /* the charts */
  y=999;const midT=R.kind==='garment'?(R.pcs.some(p=>p.sleeve)?tr('Centre front and sleeve','Midt foran og på ermet'):tr('Centre front','Midt foran')):tr('Centre','Midten');
@@ -1848,7 +1861,7 @@ function pdfOf(R){
  if(hat){bigChart({w:R.front.w,h:R.front.h,c:R.front.g},tr('The whole hat','Hele luen'),dn?tr('One full round, from the top of the hat. The six points are the crown, and red rounds are increase rounds.','Én hel omgang, fra toppen av luen. De seks spissene er toppen, og røde omganger er økeomganger.'):tr('One full round. The six points at the top are the crown, and red rounds are decrease rounds.','Én hel omgang. De seks spissene øverst er toppen av luen, og røde omganger er felleomganger.'),{red:new Set([...R.front.dec].map(d=>d-1))})}
  if(S.full&&!hat)R.pcs.filter(p=>p.zone).forEach(p=>bigChart({w:p.w,h:p.h,c:p.g},p.name+tr(', stitch by stitch',', maske for maske'),tr('The whole piece.','Hele delen.'),{mid:p.w/2,midT:tr('Centre','Midten')}));
  use(keep);return D.output('blob')}
-$('pdf').onclick=e=>busy(e.currentTarget,async()=>{await lib();await saveFile(makePdf(),tr('knitting-pattern.pdf','strikkeoppskrift.pdf'))});
+$('pdf').onclick=e=>busy(e.currentTarget,async()=>{await lib();await makeLink();await saveFile(makePdf(),tr('knitting-pattern.pdf','strikkeoppskrift.pdf'))});
 
 /* ---------- sample pictures and header band ---------- */
 const DRAW=(()=>{const kit=x=>({p:(f,...a)=>{x.fillStyle=f;x.beginPath();x.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=4)x.quadraticCurveTo(a[i],a[i+1],a[i+2],a[i+3]);x.fill()},o:(f,a,b,r,s=r,t=0)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,r,s,t,0,7);x.fill()},t:(f,...a)=>{x.fillStyle=f;x.beginPath();for(let i=0;i<a.length;i+=2)x.lineTo(a[i],a[i+1]);x.fill()},l:(f,w,...a)=>{x.strokeStyle=f;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();for(let i=0;i<a.length;i+=2)x.lineTo(a[i],a[i+1]);x.stroke()}});
@@ -1970,8 +1983,8 @@ async function restSeek(more){const me=++seek,G=restGroups(),go=$('rGo'),mo=$('r
  restSay((n?auto?tr('The yarn is not enough for any of these on its own. Here are designs where you only need to buy more of the main yarn.','Garnet rekker ikke alene til noe av dette. Her er forslag der du bare trenger å kjøpe mer av hovedgarnet.'):tr(`${n} designs. Tap one to open it.`,`${n} forslag. Trykk på et for å åpne det.`):tr('Found nothing the yarn is enough for. Try hats or mittens, a smaller size or a lower extra.','Fant ingenting garnet rekker til. Prøv lue eller votter, en mindre størrelse eller lavere påslag.'))+(smaller?tr(' Some are in a smaller size, because the yarn is not enough for the one you chose.',' Noen er i en mindre størrelse, fordi garnet ikke rekker til den du valgte.'):'')+(n&&!auto&&none.length?tr(` Not enough for: ${none.join(', ')}.`,` Fant ikke noe som rekker til: ${none.join(', ')}.`):''))}
 /* the chosen design on the ordinary page. The project that was there is kept, and can be taken back */
 const BKEY='knit-before';
-function restOpen(f){if(!S.have)try{localStorage.setItem(BKEY,JSON.stringify(S))}catch{}S={...copy(f.s),lang:S.lang,spare:S.spare,smp:S.smp,sheet:S.sheet,full:S.full};over={};view='prev';piece=0;zoom=1;turnedView=false;bandOpen=-1;borAt='body';show();run();renderTex();goTo('')}
-const restBar=()=>{const b=$('fromRest');b.hidden=!S.have;let k=null;try{k=localStorage.getItem(BKEY)}catch{}$('restUndo').hidden=!k};
+function restOpen(f){if(!S.have)BEFORE();opened='';S={...copy(f.s),lang:S.lang,spare:S.spare,smp:S.smp,sheet:S.sheet,full:S.full};over={};view='prev';piece=0;zoom=1;turnedView=false;bandOpen=-1;borAt='body';show();run();renderTex();goTo('')}
+const restBar=()=>{const b=$('fromRest');b.hidden=!S.have&&!opened;$('opened').textContent=opened;$('restBack').hidden=!S.have||!finds.length;let k=null;try{k=localStorage.getItem(BKEY)}catch{}$('restUndo').hidden=!k};
 function goTo(p){if(location.hash.slice(1)!==p)try{p?location.hash=p:history.pushState(null,'',location.pathname+location.search)}catch{}page_(p)}
 let restY=0;function page_(p){const r=p==='restegarn',was=!$('rest').hidden;if(was&&!r)restY=scrollY;document.querySelector('main').hidden=r;$('rest').hidden=!r;$('pKnit').setAttribute('aria-pressed',String(!r));$('pRest').setAttribute('aria-pressed',String(r));if(r){renderRest();if(!finds.length&&!$('rMsg').textContent)restSay(tr('The designs will appear here.','Forslagene kommer her.'))}else{restBar();draw()}if(r!==was)scrollTo(0,r&&finds.length?restY:0)}
 function restTotal(){const G=restGroups(),all=REST.y.reduce((a,y)=>a+metres(y),0);$('rEx').hidden=all>0;$('rSum').textContent=all?tr(`${all} m in all.`,`${all} m i alt.`)+(G.length>1?tr(' The yarns differ in thickness, so each design only uses yarns that go together.',' Garnene er ulikt tykke, så hvert forslag bruker bare garn som passer sammen.'):''):''}
@@ -1986,15 +1999,144 @@ function renderRest(focus){const stale=()=>{restSave();restTotal();if(finds.leng
 $('rAdd').onclick=()=>{const l=REST.y.at(-1);REST.y.push({h:RCOL.find(h=>!REST.y.some(y=>y.h===h))||'#b9a48c',mp:l?.mp||100,n:null,u:l?.u||'m'});restSave();renderRest();$('rY').lastChild.children[1].focus()};
 $('rEx').onclick=()=>{REST.y=[['#22345f',520],['#f4f1ea',330],['#a81e2b',140],['#e3b04b',90],['#4f82b0',210]].map(([h,n])=>({h,mp:100,n,u:'m'}));restSave();renderRest();restSeek()};
 $('rGo').onclick=()=>{restSeek();if(innerWidth<=860)$('rOut').scrollIntoView({block:'start'})};for(const i of['lNo','lEn'])$(i).addEventListener('change',()=>{if($('rest').hidden){if(finds.length)$('finds').replaceChildren(...finds.map(restCard))}else{renderRest();$('finds').replaceChildren(...finds.map(restCard));restSay('')}});$('rMore').onclick=()=>restSeek(true);$('pKnit').onclick=()=>goTo('');$('pRest').onclick=$('restBack').onclick=()=>goTo('restegarn');
-$('restUndo').onclick=()=>{try{const s=JSON.parse(localStorage.getItem(BKEY));if(s){S={...fresh(),...s,lang:S.lang};localStorage.removeItem(BKEY)}}catch{}over={};piece=0;zoom=1;turnedView=false;bandOpen=-1;show();run();renderTex();restBar()};
-addEventListener('hashchange',()=>page_(location.hash.slice(1)));addEventListener('popstate',()=>page_(location.hash.slice(1)));
+$('restUndo').onclick=async()=>{let b=before;try{const s=JSON.parse(localStorage.getItem(BKEY));if(s&&!b)b={S:s};localStorage.removeItem(BKEY)}catch{}before=null;opened='';if(!b)return restBar();S={...fresh(),...b.S,lang:S.lang};over=b.over||{};let ph=false;if(b.photo)try{await load(b.photo,b.crop);ph=true}catch{}if(!ph){pick(S.smp);if(b.crop){crop=b.crop;box()}}if(S.ped&&b.S.ped)S.ped.sig=picSig();piece=0;zoom=1;turnedView=false;bandOpen=-1;show();run();renderTex();restBar()};
+addEventListener('hashchange',()=>isLink()?openLink(true):page_(location.hash.slice(1)));addEventListener('popstate',()=>isLink()||page_(location.hash.slice(1)));
 
-async function start(d){
+/* ---------- a project as a file or a link: only the choices, never the pattern itself ----------
+   Everything that comes in is checked against the lists below; nothing else reaches S. */
+const SITE='https://dorg76.github.io/strikkeverksted/',GUIDE=SITE+'skill/SKILL.md',FORMAT='strikkeverksted';
+/* names in the file: names here */
+const flip_=o=>Object.fromEntries(Object.entries(o).map(([a,b])=>[b,a])),self_=(...k)=>Object.fromEntries(k.map(v=>[v,v]));
+const IO={make:{sweater:'sweater',tshirt:'tee',cardigan:'cardi',vest:'vest',hat:'hat',mittens:'mitt',socks:'sock',scarf:'scarf',blanket:'blanket',cushion:'pillow'},
+ shape:{yoke:'yoke',raglan:'rag','set-in':'set',drop:'drop'},dec:{paired:'pair',centred:'cdd'},dir:{'bottom-up':'up','top-down':'down'},tech:{stranded:'str',intarsia:'int'},work:self_('round','flat'),neck:{round:'round','v-neck':'v',high:'high'},
+ rim:{rib2x2:'rib',rib1x1:'rib1','twisted-rib':'twist','folded-rib':'dbl',garter:'garter',rolled:'roll','folded-hem':'fold',picot:'picot','i-cord':'icord'},
+ plk:{ribbing:'rib',garter:'garter',double:'dbl','sewn-on':'sewn','in-one-piece':'knit','i-cord':'icord'},hole:{'yarn-over':'yo','two-rows':'two','one-row':'one'},
+ heel:{flap:'flap','strong-flap':'slip','short-rows':'short','added-later':'late'},toe:self_('wedge','star','round'),thumb:{gusset:'gus',straight:'slit'},tip:{pointed:'point',round:'round'},
+ bp:{top:'top',bottom:'hem',both:'both',all:'full',none:'none'},ap:{'as-body':'same',none:'none',bottom:'hem',top:'top',both:'both',all:'full'},top:{same:'same',borders:'border',stripes:'stripes',plain:'plain'},
+ z:{small:'s',medium:'m',large:'l'},on:self_('front','back','both'),w:{all:'all',middle:'mid',opening:'open',even:'even',edges:'edge'},h:{full:'full',lower:'low',upper:'high'},
+ cut:{'cut-out':'auto',square:'keep',circle:'oval'},pcol:{own:'own',yarns:'yarn'},font:{simple:'plain',knitted:'knit',classic:'serif',rounded:'round',script:'script',gothic:'goth'},sheet:{both:'both',colours:'col',symbols:'sym'},tidy:{none:1,light:2,medium:4,strong:10}},
+ BANDS=()=>({...self_(...Object.keys(LIB)),plain:'blank',text:'text',picture:'pic',own:'own'}),TEXS=()=>self_('none',...Object.keys(TEX));
+const sizeOf=m=>m==='hat'?['hs',HATS]:m==='mitt'?['ms',MITTS]:m==='sock'?['so',SOCKS]:FLAT[m]?null:['size',SIZES];
+const MEAS={worn:[['chest','chest',50,170],['bodyToUnderarm','bl',12,70],['sleeveToUnderarm','sl',4,65]],hat:[['around','hw',30,70],['height','hh',14,35]],mitt:[['around','mh',11,32],['length','ml',9,30]],sock:[['around','sa',10,36],['foot','sf',9,36],['leg','sh',5,45]]};
+const measOf=m=>MEAS[FLAT[m]?'':m]||(FLAT[m]?[]:MEAS.worn),RIMN=[['hem','hem'],['sleeve','cuff'],['neck','neck']];
+/* the usual measurements of a size, in the project in S */
+function usualSize(k){const m=S.make;if(m==='hat')[S.hw,S.hh]=HATS[k];else if(m==='mitt')[S.mh,S.ml]=MITTS[k];else if(m==='sock')[S.sa,S.sf,S.sh]=SOCKS[k];else if(!FLAT[m]){sizeSet();if(m==='vest')S.sl=SIZES[k][2]}}
+function usualYarn(sk,nd){const g=gaugeOf(sk);if(nd===undefined||nd===g[2])return g;const f=(g[2]/nd)**.7;return[cl(Math.round(g[0]*f*2)/2,6,50),cl(Math.round(g[1]*f*2)/2,6,70),nd]}
+const same_=(a,b)=>JSON.stringify(a)===JSON.stringify(b),ownPic=()=>!sample&&(S.pic!=='no'||picBand());
+const bandOut=b=>{const o={pattern:flip_(BANDS())[b.p]};if(b.p!=='blank'&&b.p!=='pic')o.yarn=b.f+1;o.ground=b.b+1;if(b.p==='blank')o.rows=Math.max(1,b.g);else{if(b.p==='text'){o.text=b.t||'';o.letters=flip_(IO.z)[b.z||'s']}if(b.p==='pic')o.rows=b.n||20;if(b.p==='own')o.drawing=b.d.map(l=>[...l].map(c=>c==='.'?c:c==='1'?b.f+1:c.charCodeAt(0)-96).join(''));o.plainAbove=b.g}if(b.on&&b.on!=='both')o.side=b.on;return o};
+/* S as the object in the file. slim: only what differs from a new project of the same kind, for links */
+function projectOut(slim){const m=S.make,n=(t,v)=>flip_(IO[t])[v],g=worn(),P={project:n('make',m)};
+ if(FLAT[m])P.size={width:S.cm,length:S.hc};else{const[k,T]=sizeOf(m);P.size=S[k];const M=measOf(m),now=M.map(v=>S[v[1]]),us=quiet(()=>{S=copy(S);usualSize(S[k]);return M.map(v=>S[v[1]])}),d=M.map((v,i)=>[v[0],now[i]]).filter((v,i)=>now[i]!==us[i]&&(m!=='vest'||v[0]!=='sleeveToUnderarm'));if(d.length)P.measurements=Object.fromEntries(d)}
+ {const sk=S.skein||100,u=gaugeOf(sk),y=P.yarn={metresPer50g:sk};if(S.nd!==u[2])y.needle=S.nd;const w=usualYarn(sk,S.nd);if(w[0]!==S.sg||w[1]!==S.rg)y.gauge={stitches:S.sg,rows:S.rg};if(S.nk!=null)y.edgeNeedleThinnerBy=S.nk;y.extraPercent=S.spare}
+ P.colours=S.box.slice(0,S.nc).map(norm);if(!slim)P.moreColours=S.box.slice(S.nc).map(norm);
+ if(g){P.garment={...(sleeved()?{shape:n('shape',S.shape)}:{}),neck:n('neck',S.neck),neckWider:S.nx,neckDeeper:S.ny};if(S.shape==='rag'&&sleeved())P.garment.decreases=n('dec',S.dec)}
+ P.knit={technique:n('tech',S.tech),...(['hat','mitt','sock'].includes(m)?{}:{how:S.work}),...(canDown()?{direction:n('dir',S.dir)}:{})};
+ if(rimParts().length)P.edges=Object.fromEntries(RIMN.filter(v=>rimParts().includes(v[1])).map(([a,p])=>[a,{type:n('rim',EG(p)),...(EG(p)!=='icord'&&(S[rimKey(p)]!=null||EG(p)!=='rib')?{height:EL(p)}:{})}]));
+ if(m==='cardi'){P.buttonBand={type:n('plk',S.band),width:S.bw,buttonholes:n('hole',S.bh)};if(S.bn!=null)P.buttonBand.buttons=S.bn}
+ if(m==='sock')P.sock={heel:n('heel',S.heel),toe:S.toe,heelToeYarn:S.ht+1};if(m==='mitt')P.mitten={thumb:n('thumb',S.thumb),tip:n('tip',S.tip)};if(m==='hat')P.hat={pompom:!!S.pom};
+ P.borders={on:S.bo==='on',place:n('bp',S.bp),repeat:!!S.loop,list:S.bands.map(bandOut)};if(sleeved())P.borders.sleeves={place:n('ap',S.ap),own:!!S.ao,...(S.ao?{list:S.ab.map(bandOut)}:{})};
+ P.background={pattern:S.pat,yarn:S.pb+1,...(sleeved()?{aboveYoke:n('top',S.top)}:{})};
+ P.texture=Object.fromEntries(texParts().map(k=>{const c=TX(k);return[k,c.t==='none'?{type:'none'}:{type:c.t,place:n('w',c.w),count:c.n,between:c.g,height:n('h',c.h||'full')}]}));
+ P.picture={on:S.pic!=='no'};if(S.pic!=='no'||picBand()){const q=P.picture,e=edits();if(sample)q.drawing=S.smp;else q.own=true;Object.assign(q,{shape:n('cut',S.cut),width:S.mw,side:S.side,colours:n('pcol',S.pcol),colourCount:S.k,brightness:S.br,contrast:S.ct,cleanUp:n('tidy',S.tidy)});if(S.up!=null)q.height=S.up;if(crop.x||crop.y||crop.w!==1||crop.h!==1)q.crop=['x','y','w','h'].map(k=>Math.round(crop[k]*1e4)/1e4);if(e)q.edits={w:e.w,h:e.h,cells:Object.entries(e.d).map(([i,c])=>i+':'+(c[0]==='b'?+c[1]+1:c)).join(' ')}}
+ P.text={on:S.txt==='yes'};if(S.txt==='yes'||S.words){Object.assign(P.text,{words:S.words,letterHeight:S.th,yarn:S.tc+1,side:S.tside});if(S.tup!=null)P.text.height=S.tup}P.text.font=n('font',S.font);
+ if(Object.keys(over).length)P.colourChanges={...over};P.pdf={charts:n('sheet',S.sheet),fullCharts:!!S.full};if(!slim&&S.have)P.leftovers={...S.have};
+ return slim?trim_(P):P}
+/* leaves out what a new project would have anyway */
+function trim_(P){const D=quiet(()=>{const q=sample,c=crop;try{sample=true;S={...fresh(),lang:S.lang};over={};projectIn({project:P.project,size:P.size,picture:{on:P.picture.on}});return projectOut()}finally{sample=q;crop=c}}),cut=(a,d)=>{const o={};for(const k in a){if(same_(a[k],d?.[k]))continue;if(a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k])&&d?.[k]&&!Array.isArray(d[k])){const v=cut(a[k],d[k]);if(Object.keys(v).length)o[k]=v}else o[k]=a[k]}return o};
+ const o=cut(P,D);/* always there, so that a link stays the same if the starting point of the page changes */Object.assign(o,{project:P.project,size:P.size,colours:P.colours,borders:{...o.borders,on:P.borders.on,place:P.borders.place,list:P.borders.list}});if(!P.borders.on&&!P.borders.sleeves?.own)o.borders={on:false};if(P.picture.on)o.picture={...o.picture,on:true};/* these are read as a whole */for(const k of['edges','texture'])if(o[k])o[k]=P[k];if(o.yarn?.gauge)o.yarn=P.yarn;if(o.measurements)o.measurements=P.measurements;return o}
+/* ---------- and back: fills S from such an object. Returns what had to be corrected ---------- */
+function projectIn(P){const notes=[],lab=v=>{const t=typeof v==='string'?v:JSON.stringify(v)??'';return'«'+(t.length>30?t.slice(0,30)+'…':t)+'»'},has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ const bad=(p,v)=>notes.push(tr(`${p}: ${lab(v)} is not a valid value, the usual one is used`,`${p}: ${lab(v)} er ikke en gyldig verdi, den vanlige er brukt`));
+ const rd=(o,path)=>{const seen=new Set,nm=k=>path?path+'.'+k:k;if(o===undefined)o={};else if(!o||typeof o!=='object'||Array.isArray(o)){bad(path,o);o={}}const get=k=>{seen.add(k);return has(o,k)?o[k]:undefined};
+  return{get,nm,num(k,a,b,d,by=0){const v=get(k);if(v===undefined)return d;if(typeof v!=='number'||!Number.isFinite(v)){bad(nm(k),v);return d}let w=cl(v,a,b);if(w!==v)notes.push(tr(`${nm(k)}: ${v} changed to ${w}`,`${nm(k)}: ${v} er endret til ${w}`));return by?Math.round(w/by)*by:w},
+   one(k,T,d){const v=get(k);if(v===undefined)return d;if(typeof v==='string'&&has(T,v))return T[v];bad(nm(k),v);return d},yes(k,d){const v=get(k);if(v===undefined)return d;if(typeof v==='boolean')return v;bad(nm(k),v);return d},
+   str(k,n,d){const v=get(k);if(v===undefined)return d;if(typeof v!=='string'){bad(nm(k),v);return d}return[...v.replace(/[\u0000-\u001f]/g,' ')].slice(0,n).join('')},
+   sub(k){return rd(get(k),nm(k))},list(k,n){const v=get(k);if(v===undefined)return;if(!Array.isArray(v)){bad(nm(k),v);return}if(v.length>n)notes.push(tr(`${nm(k)}: only the first ${n} are used`,`${nm(k)}: bare de ${n} første er brukt`));return v.slice(0,n)},
+   end(){const x=Object.keys(o).filter(k=>!seen.has(k));if(x.length)notes.push(tr('Unknown, skipped: ','Ukjent, hoppet over: ')+x.slice(0,4).map(k=>nm(k.slice(0,30))).join(', '))}}};
+ const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():null,A=rd(P,'');for(const k of['format','version','guide','name'])A.get(k);
+ S={...fresh(),lang:S.lang};over={};S.make=A.one('project',IO.make,'sweater');const m=S.make;
+ {const p=A.get('picture');if(p&&typeof p==='object'&&p.on===true)S.pic='yes'}setProject();
+ /* size and measurements */
+ if(FLAT[m]){const z=A.sub('size');S.cm=z.num('width',8,200,S.cm);S.hc=z.num('length',8,220,S.hc);z.end();S.dim={[m]:[S.cm,S.hc]};S.mw=Math.round(S.cm*(m==='scarf'?.8:.7))}
+ else{const[k,T]=sizeOf(m);S[k]=A.one('size',self_(...Object.keys(T)),S[k]);if(m==='mitt')S.mc=MITTS[S.ms][2];usualSize(S[k]);S.short=tee();const M=A.sub('measurements');for(const[a,b,lo,hi]of measOf(m))S[b]=M.num(a,lo,hi,S[b]);M.end()}
+ {const y=A.sub('yarn'),sk=Math.round(y.num('metresPer50g',25,500,100)),nd=y.num('needle',1.5,15,undefined);S.skein=sk;[S.sg,S.rg,S.nd]=usualYarn(sk,nd);const g=y.sub('gauge');S.sg=g.num('stitches',6,50,S.sg);S.rg=g.num('rows',6,70,S.rg);g.end();S.g0=[S.sg,S.rg,S.nd];const t=y.num('edgeNeedleThinnerBy',0,10,null);S.nk=t;S.spare=Math.round(y.num('extraPercent',0,50,15));y.end()}
+ {const a=A.list('colours',6),b=A.list('moreColours',6)||[],ok=(L,n)=>L.map((v,i)=>hex(v)||(bad(n+' '+(i+1),v),S.box[i]));if(a?.length){const c=ok(a,'colours');S.nc=c.length;S.box=[...c,...ok(b,'moreColours'),...fresh().box.slice(c.length+b.length)].slice(0,6)}else if(m==='tee'&&!a)C4.sun.forEach((h,i)=>S.box[i]=h)}
+ const yarn=(r,k,d)=>Math.round(r.num(k,1,6,d+1))-1;
+ {const g=A.sub('garment');if(worn()){if(sleeved()){S.shape=g.one('shape',IO.shape,S.shape);S.dec=g.one('decreases',IO.dec,S.dec)}S.neck=g.one('neck',IO.neck,S.neck);S.nx=g.num('neckWider',-30,30,0);S.ny=g.num('neckDeeper',-30,30,0);g.end()}}
+ {const k=A.sub('knit');S.tech=k.one('technique',IO.tech,S.tech);if(!['hat','mitt','sock'].includes(m))S.work=k.one('how',IO.work,S.work);if(canDown())S.dir=k.one('direction',IO.dir,S.dir);k.end()}
+ {const e=A.sub('edges');for(const[a,p]of RIMN)if(rimParts().includes(p)){const q=e.sub(a),t=q.one('type',IO.rim,null);if(t&&t!=='rib')setRim(p,t);const h=q.num('height',.5,20,null);if(h!=null)S[rimKey(p)]=h;q.end()}e.end()}
+ if(m==='cardi'){const b=A.sub('buttonBand');S.band=b.one('type',IO.plk,S.band);S.bw=b.num('width',1.5,6,S.bw);S.bh=b.one('buttonholes',IO.hole,S.bh);const c=b.num('buttons',2,15,null);S.bn=c==null?null:Math.round(c);b.end()}
+ if(m==='sock'){const k=A.sub('sock');S.heel=k.one('heel',IO.heel,S.heel);S.toe=k.one('toe',IO.toe,S.toe);S.ht=yarn(k,'heelToeYarn',S.ht);k.end()}
+ if(m==='mitt'){const k=A.sub('mitten');S.thumb=k.one('thumb',IO.thumb,S.thumb);S.tip=k.one('tip',IO.tip,S.tip);k.end()}
+ if(m==='hat'){const k=A.sub('hat');S.pom=k.yes('pompom',S.pom);k.end()}
+ const bandIn=(v,path)=>{const r=rd(v,path),p=r.one('pattern',BANDS(),null);if(!p){if(r.get('pattern')===undefined)bad(path,v);return null}const b={p,f:yarn(r,'yarn',1),b:yarn(r,'ground',0),g:0};
+  if(p==='blank')b.g=Math.round(r.num('rows',1,40,4));else{b.g=Math.round(r.num('plainAbove',0,12,1));if(p==='text'){b.t=r.str('text',30,'');b.z=r.one('letters',IO.z,'s')}if(p==='pic')b.n=Math.round(r.num('rows',8,60,20));
+   if(p==='own'){const L=(r.list('drawing',30)||[]).map(l=>typeof l==='string'?l.replace(/0/g,'.').slice(0,12).padEnd(12,'.'):'............');if(!L.length||L.some(l=>/[^.1-6]/.test(l)))notes.push(path+tr('.drawing: use 12 signs in each row, a dot or a yarn number 1 to 6','.drawing: bruk 12 tegn i hver rad, punktum eller garnnummer 1 til 6'));b.d=(L.length?L:['............']).map(l=>[...l].map(c=>c>='1'&&c<='6'?String.fromCharCode(96+ +c):'.').join(''))}}
+  const on=r.one('side',IO.on,'both');if(on!=='both')b.on=on;r.end();return b},bandsIn=(r,k)=>{const L=r.list(k,60);return L&&L.map((v,i)=>bandIn(v,r.nm(k)+' '+(i+1))).filter(Boolean)};
+ {const b=A.sub('borders');S.bo=b.yes('on',S.bo==='on')?'on':'off';S.bp=b.one('place',IO.bp,S.bp);S.loop=b.yes('repeat',false);S.bands=bandsIn(b,'list')||S.bands;if(sleeved()){const s=b.sub('sleeves');S.ap=s.one('place',IO.ap,S.ap);S.ao=s.yes('own',false);S.ab=bandsIn(s,'list')||(S.ao?copy(S.bands):[]);s.end()}b.end()}
+ {const b=A.sub('background');S.pat=b.one('pattern',self_(...[...$('pat').options].map(o=>o.value)),S.pat);S.pb=yarn(b,'yarn',S.pb);if(sleeved())S.top=b.one('aboveYoke',IO.top,S.top);b.end()}
+ {const t=A.sub('texture'),o={};for(const k of texParts()){const c=t.sub(k),y=c.one('type',TEXS(),'none');o[k]={...noTex(),t:y,w:c.one('place',IO.w,'all'),n:Math.round(c.num('count',1,20,1)),g:Math.round(c.num('between',0,20,0)),h:c.one('height',IO.h,'full')};c.end()}t.end();S.tx=Object.values(o).some(c=>c.t!=='none')?o:null}
+ let pic={};{const q=A.sub('picture');S.pic=q.yes('on',false)?'yes':'no';S.smp=q.one('drawing',self_(...Object.keys(DRAW)),S.smp);pic.own=q.yes('own',false);S.cut=q.one('shape',IO.cut,S.cut);S.mw=q.num('width',3,120,S.mw);S.side=q.one('side',IO.on,S.side);S.pcol=q.one('colours',IO.pcol,S.pcol);S.k=Math.round(q.num('colourCount',1,7,S.k));S.br=q.num('brightness',-50,50,S.br);S.ct=q.num('contrast',-50,80,S.ct);S.tidy=q.one('cleanUp',IO.tidy,S.tidy);S.up=q.num('height',0,60,null);
+  const d=q.get('data');if(d!==undefined){if(typeof d==='string'&&d.length<8e6&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d))pic.data=d;else notes.push(tr('The picture in the file could not be used','Bildet i filen kunne ikke brukes'))}
+  const c=q.list('crop',4);if(c){if(c.length===4&&c.every(v=>typeof v==='number'&&v>=0&&v<=1)&&c[2]>=.02&&c[3]>=.02&&c[0]+c[2]<=1.001&&c[1]+c[3]<=1.001)pic.crop={x:c[0],y:c[1],w:c[2],h:c[3]};else bad('picture.crop',c)}
+  if(q.get('edits')!==undefined){const e=q.sub('edits'),w=Math.round(e.num('w',1,MAXS,1)),h=Math.round(e.num('h',1,MAXR,1)),D={};for(const t of e.str('cells',4e5,'').split(' ')){const u=/^(\d{1,6}):([1-6]|#[0-9a-f]{6})$/i.exec(t);if(u&&+u[1]<w*h)D[u[1]]=u[2].length===1?'b'+(u[2]-1):u[2].toLowerCase()}e.end();if(Object.keys(D).length)pic.ped={w,h,d:D}}q.end()}
+ {const t=A.sub('text');S.txt=t.yes('on',false)?'yes':'no';S.words=t.str('words',30,'');S.th=t.num('letterHeight',2,30,S.th);S.tc=yarn(t,'yarn',S.tc);S.tup=t.num('height',0,60,null);S.tside=t.one('side',IO.on,S.tside);S.font=t.one('font',IO.font,S.font);t.end()}
+ const hexes=(k,f)=>{const o=A.get(k);if(o===undefined)return;if(!o||typeof o!=='object'||Array.isArray(o))return bad(k,o);for(const[a,b]of Object.entries(o).slice(0,40))if(hex(a))f(hex(a),b);else bad(k,a)};
+ hexes('colourChanges',(a,b)=>{if(hex(b))over[a]=hex(b);else bad('colourChanges',b)});{const h={};hexes('leftovers',(a,b)=>{if(Number.isFinite(b)&&b>0&&b<1e6)h[a]=Math.round(b)});if(Object.keys(h).length)S.have=h}
+ {const p=A.sub('pdf');S.sheet=p.one('charts',IO.sheet,S.sheet);S.full=p.yes('fullCharts',false);p.end()}A.end();
+ return{notes,pic}}
+/* opening: the project that was here is kept, and can be taken back */
+let before=null,opened='';const BEFORE=()=>{try{before=snap();localStorage.setItem(BKEY,JSON.stringify(S))}catch{}};
+async function openProject(P,keep=true){if(!P||typeof P!=='object'||Array.isArray(P)||P.format!==FORMAT&&!P.project)throw Error('format');if(keep)BEFORE();
+ const{notes,pic}=projectIn(P);if(P.version>1)notes.unshift(tr('The file is from a newer version of this page. Reload the page if something is missing','Filen er fra en nyere utgave av siden. Last siden på nytt hvis noe mangler'));
+ let got=false;if(pic.data)try{await load(pic.data,pic.crop);got=true}catch{notes.push(tr('The picture in the file could not be opened','Bildet i filen kunne ikke åpnes'))}
+ if(!got){pick(S.smp);if(pic.own){if(S.pic!=='no'||picBand())notes.push(tr('The picture is not included, so it is left out. Choose it again under Picture','Bildet følger ikke med, så det er utelatt. Velg det på nytt under Bilde'));S.pic='no';for(const k of['bands','ab'])S[k]=S[k].filter(b=>b.p!=='pic');pic.ped=null}else if(pic.crop){crop=pic.crop;box()}}
+ if(pic.ped)S.ped={sig:picSig(),...pic.ped};view='prev';piece=0;zoom=1;turnedView=false;bandOpen=-1;boxOpen=-1;borAt='body';show();run();renderTex();
+ opened=tr('Opened: ','Åpnet: ')+title()+'.'+(notes.length?' '+tr('Corrected: ','Rettet: ')+notes.slice(0,6).join('. ')+'.'+(notes.length>6?tr(` And ${notes.length-6} more.`,` Og ${notes.length-6} til.`):''):'');return notes}
+async function openFile(f){const no=t=>{opened=t;goTo('');restBar()};if(f.size>12e6)return no(tr('The file is too large to be a project.','Filen er for stor til å være et prosjekt.'));
+ let P;try{P=JSON.parse((await f.text()).replace(/^\ufeff/,''))}catch{return no(tr('The file could not be read. It is not valid JSON.','Filen kunne ikke leses. Den er ikke gyldig JSON.'))}
+ try{await openProject(P)}catch(e){if(e.message!=='format')console.error(e);return no(tr('This is not a project file from here.','Dette er ikke en prosjektfil herfra.'))}goTo('');restBar();scrollTo(0,0)}
+/* ---------- the link: the choices, packed, after the # so that they stay in the browser ---------- */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function through(u,T,max=1/0){const r=new Blob([u]).stream().pipeThrough(T).getReader(),L=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>max){r.cancel();throw Error('size')}L.push(value)}const o=new Uint8Array(n);n=0;for(const v of L){o.set(v,n);n+=v.length}return o}
+async function shareLink(){const u=new TextEncoder().encode(JSON.stringify(projectOut(true)));let p='j'+b64(u);if(window.CompressionStream)try{p='z'+b64(await through(u,new CompressionStream('deflate-raw')))}catch{}return SITE+'#p='+p}
+async function readLink(h){const t=h.replace(/^#?p=/,'');if(!/^[jz][\w-]{2,200000}$/.test(t))throw Error('link');let u=unb64(t.slice(1));if(t[0]==='z')u=await through(u,new DecompressionStream('deflate-raw'),1e6);return JSON.parse(new TextDecoder().decode(u))}
+const isLink=()=>/^#p=/.test(location.hash);
+async function openLink(keep){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch{}try{await openProject(await readLink(h),keep)}catch(e){console.warn(e);opened=tr('The link could not be opened. Part of it may be missing.','Lenken kunne ikke åpnes. Kanskje mangler en del av den.')}page_('');restBar()}
+/* ---------- QR code for the PDF: bytes, lowest error correction ---------- */
+function qr(text){const B=new TextEncoder().encode(text),EC=[0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26],NB=[0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12],raw=v=>{let r=(16*v+128)*v+64;if(v>1){const n=(v/7|0)+2;r-=(25*n-10)*n-55;if(v>6)r-=36}return r};
+ let v=1;for(;;v++){if(v>25)return null;/* some readers fail on size 23 */if(v!==23&&(raw(v)>>3)-EC[v]*NB[v]>=B.length+(v<10?2:3))break}
+ const data=(raw(v)>>3)-EC[v]*NB[v],bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push(x>>i&1)};put(4,4);put(B.length,v<10?8:16);for(const b of B)put(b,8);put(0,Math.min(4,data*8-bits.length));while(bits.length%8)bits.push(0);for(let p=236;bits.length<data*8;p^=253)put(p,8);const D=[];for(let i=0;i<bits.length;i+=8)D.push(parseInt(bits.slice(i,i+8).join(''),2));
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>7)*285;z^=(y>>i&1)*x}return z},G=Array(EC[v]).fill(0);G[EC[v]-1]=1;for(let i=0,r=1;i<EC[v];i++,r=mul(r,2))for(let j=0;j<EC[v];j++){G[j]=mul(G[j],r);if(j+1<EC[v])G[j]^=G[j+1]}
+ const all=raw(v)>>3,nb=NB[v],short=nb-all%nb,len=all/nb|0,bl=[];for(let i=0,k=0;i<nb;i++){const d=D.slice(k,k+=len-EC[v]+(i<short?0:1)),e=Array(EC[v]).fill(0);for(const b of d){const f=b^e.shift();e.push(0);G.forEach((g,j)=>e[j]^=mul(g,f))}bl.push([d,e])}
+ const C=[];for(let i=0;i<=len-EC[v];i++)for(const b of bl)if(i<b[0].length)C.push(b[0][i]);for(let i=0;i<EC[v];i++)for(const b of bl)C.push(b[1][i]);
+ const N=17+4*v,M=Array.from({length:N},()=>Array(N).fill(0)),F=Array.from({length:N},()=>Array(N).fill(false)),set=(x,y,b)=>{M[y][x]=b?1:0;F[y][x]=true};
+ for(let i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}for(const[a,b]of[[3,3],[N-4,3],[3,N-4]])for(let y=-4;y<5;y++)for(let x=-4;x<5;x++){const d=Math.max(Math.abs(x),Math.abs(y));if(a+x>=0&&a+x<N&&b+y>=0&&b+y<N)set(a+x,b+y,d!==2&&d!==4)}
+ if(v>1){const n=(v/7|0)+2,st=Math.ceil((v*4+4)/(n*2-2))*2,P=[6];for(let p=N-7;P.length<n;p-=st)P.splice(1,0,p);P.forEach((a,i)=>P.forEach((b,j)=>{if(!(i===0&&j===0||i===0&&j===n-1||i===n-1&&j===0))for(let y=-2;y<3;y++)for(let x=-2;x<3;x++)set(a+x,b+y,Math.max(Math.abs(x),Math.abs(y))!==1)}))}
+ const fmt=k=>{const d=8|k;let r=d;for(let i=0;i<10;i++)r=r<<1^(r>>9)*0x537;const b=(d<<10|r)^0x5412,g=i=>b>>i&1;for(let i=0;i<6;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));for(let i=0;i<8;i++)set(N-1-i,8,g(i));for(let i=8;i<15;i++)set(8,N-15+i,g(i));set(8,N-8,1)};fmt(0);
+ if(v>6){let r=v;for(let i=0;i<12;i++)r=r<<1^(r>>11)*0x1F25;const b=v<<12|r;for(let i=0;i<18;i++){const a=N-11+i%3,c=i/3|0;set(a,c,b>>i&1);set(c,a,b>>i&1)}}
+ let k=0;for(let R=N-1;R>0;R-=2){if(R===6)R=5;for(let q=0;q<N;q++)for(let j=0;j<2;j++){const x=R-j,y=(R+1&2)===0?N-1-q:q;if(!F[y][x]&&k<C.length*8){M[y][x]=C[k>>3]>>7-(k&7)&1;k++}}}
+ const MK=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>((x/3|0)+(y/2|0))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2],flip=m=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&!MK[m](x,y))M[y][x]^=1};
+ const cost=()=>{let p=0,d=0;for(const T of[M,M[0].map((_,i)=>M.map(r=>r[i]))])for(const r of T){const s=r.join('');for(const u of s.match(/0{5,}|1{5,}/g)||[])p+=u.length-2;for(let i=0;i<=N-11;i++){const q=s.slice(i,i+11);if(q==='10111010000'||q==='00001011101')p+=40}}for(let y=0;y<N;y++)for(let x=0;x<N;x++){d+=M[y][x];if(x&&y&&M[y][x]===M[y-1][x]&&M[y][x]===M[y][x-1]&&M[y][x]===M[y-1][x-1])p+=3}return p+Math.floor(Math.abs(d*20-N*N*10)/(N*N))*10};
+ let best=0,low=1/0;for(let m=0;m<8;m++){flip(m);fmt(m);const c=cost();if(c<low){low=c;best=m}flip(m)}flip(best);fmt(best);return M}
+let pdfLink='';const makeLink=async()=>{pdfLink='';try{pdfLink=await shareLink()}catch(e){console.error(e)}};
+/* ---------- the window ---------- */
+const baseName=()=>(title()+(FLAT[S.make]?'':' '+(S.make==='sock'?[...$('so').options].find(o=>o.value===S.so)?.text:S.make==='mitt'?{c4:'3-5',c8:'6-9'}[S.ms]||S.ms:S[sizeOf(S.make)[0]]))).toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'strikkeprosjekt';
+async function projectFile(photo){const P={format:FORMAT,version:1,guide:GUIDE,name:title(),...projectOut()};if(photo&&ownPic())P.picture.data=src.toDataURL('image/jpeg',.85);return new Blob([JSON.stringify(P,null,1).replace(/\[\s+("#[^"{}]*"(?:,\s+"#[^"{}]*")*)\s+\]/g,(_,a)=>a.length<140?'['+a.replace(/\s*\n\s*/g,' ')+']':_)],{type:'application/json'})}
+const ioSay=t=>{$('ioMsg').textContent=t};
+$('ioB').onclick=async()=>{clearTimeout(timer);run();const own=ownPic();$('ioPicL').hidden=!own;$('ioPicN').hidden=!own;ioSay('');$('ioLink').value='';$('ioShare').hidden=!navigator.share;$('io').showModal();try{const l=await shareLink();$('ioLink').value=l;if(l.length>8000)ioSay(tr('The link is very long and may be cut off in some messages. The file is safer.','Lenken er veldig lang og kan bli kuttet i noen meldinger. Filen er tryggere.'))}catch(e){console.error(e);ioSay(tr('The link could not be made. Use the file.','Lenken kunne ikke lages. Bruk filen.'))}};
+$('ioX').onclick=()=>$('io').close();$('io').addEventListener('click',e=>{if(e.target===$('io'))$('io').close()});$('ioLink').onfocus=e=>e.target.select();
+$('ioSave').onclick=async()=>{await saveFile(await projectFile($('ioPic').checked),baseName()+'.json');ioSay($('msg').textContent)};
+$('ioCopy').onclick=async()=>{const l=$('ioLink');if(!l.value)return;let ok=false;try{await navigator.clipboard.writeText(l.value);ok=true}catch{l.focus();l.select();try{ok=document.execCommand('copy')}catch{}}ioSay(ok?tr('The link is copied. Paste it into a message.','Lenken er kopiert. Lim den inn i en melding.'):tr('Select the link and copy it yourself.','Merk lenken og kopier den selv.'))};
+$('ioShare').onclick=async()=>{try{await navigator.share({title:title(),url:$('ioLink').value})}catch(e){if(e.name!=='AbortError')ioSay(tr('Sharing did not work. Copy the link instead.','Delingen virket ikke. Kopier lenken i stedet.'))}};
+for(const i of['ioOpen','openF'])$(i).onclick=()=>$('inFile').click();$('inFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f){$('io').close();await openFile(f)}};
+
+async function start(d){let had=false;try{had=!!localStorage.getItem('knit-settings')}catch{}
  try{const s=JSON.parse(localStorage.getItem('knit-settings'));if(s)S=s.v===5?{...fresh(),...s,...(s.sk?{}:{sk:1,skein:s.skein||100}),...(!s.dir&&!FLAT[s.make]?{work:'round'}:{})}:{...fresh(),lang:s.lang||'no',sg:s.sg||22,rg:s.rg||30}}catch{}
  /* before, the sleeves borrowed the height of the hem when they had none of their own */
  const own=s=>{if(s.cl==null&&(s.make==='sweater'||s.make==='cardi')&&s.rib!==5)s.cl=s.rib};own(S);if(!S.tx&&S.tex)texOld(S.tex,S.txw,S.txp);const h=d?.S?.v===5?d:null;if(h){S={...fresh(),...h.S};own(S);if(!S.tx&&S.tex)texOld(S.tex,S.txw,S.txp);over=h.over||{};view=h.view||view}
  pick(S.smp);if(h?.photo)try{await load(h.photo,h.crop)}catch{}else if(h?.crop){crop=h.crop;box()}
- for(const k of['tex','txw','txp'])delete S[k];show();run();renderTex();page_(location.hash.slice(1));
+ for(const k of['tex','txw','txp'])delete S[k];show();run();renderTex();if(isLink())await openLink(had);else page_(location.hash.slice(1));
  let lw=0,lh=0;const ro=new ResizeObserver(()=>{const w=$('wrap').offsetWidth,h=innerWidth>860?$('wrap').offsetHeight:0;if(Math.abs(w-lw)>20||Math.abs(h-lh)>6){lw=w;lh=h;draw()}});ro.observe($('wrap'))}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
