@@ -1,14 +1,15 @@
 # Strikkeverksted / Knitting workshop
 
-A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt, vest, cardigan, hat, mittens, scarf, blanket or cushion, see it at once, and get stitch charts, knitting instructions and yarn estimates.
+A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt, vest, cardigan, hat, mittens, socks, scarf, blanket or cushion, see it at once, and get stitch charts, knitting instructions and yarn estimates.
 
 - Ready-made examples and colour combinations for every project
+- Yarn in metres per 50 g and needle size set the gauge, and with it the size of borders and motifs
 - Pictures: your own or a sample, as a square, a circle or without background
 - Names and short texts, on the front, the back or both
 - Borders stacked row by row: patterns, own drawings, plain rows, text or pictures
 - Knit and purl textures, cables and lace, placed where they are usually knitted or where you choose
 - Round yoke, raglan, set-in sleeves or straight shoulders
-- Body knitted in one piece in the round, from the bottom up, or from the top down for round yoke, raglan and hats
+- Body knitted in one piece in the round, from the bottom up, or from the top down for round yoke, raglan, hats and socks
 - Charts in colour or with symbols, and a PDF to print
 - Pictures stay on your device
 
