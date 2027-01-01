@@ -9,7 +9,7 @@ A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt,
 - Pictures: your own or one of 41 drawings in four groups, as a square, a circle or without background
 - Names and short texts in six typefaces, on the front, the back or both
 - Borders stacked row by row: patterns, own drawings, plain rows, text or pictures, the same or different at the top and bottom, with a place and borders of their own for the sleeves
-- Knit and purl textures, cables, lace, and cables with lace, placed where they are usually knitted or where you choose
+- Knit and purl textures, cables, lace, and cables with lace, placed where they are usually knitted or where you choose, also on a round yoke. You can draw your own lace, and the decreases are put in for you
 - Round yoke, raglan, set-in sleeves or straight shoulders
 - Edges with their own kind and height for hem, sleeves and neck, and a neck opening as wide and deep as you like
 - Cardigans with six kinds of button bands and three kinds of buttonholes, explained step by step

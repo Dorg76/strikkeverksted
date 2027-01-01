@@ -144,8 +144,10 @@ Border names:
 | `background.pattern` | `none`, `lice`, `stars`, `hearts`, `diamonds`, `zigzag`, `checks`, `stripes`, `pin`, `waves`, `dots`, `plus`, `grid`, `hound`, `herring`, `trees`, `flowers`, `anchors` |
 | `background.yarn` | yarn number for the pattern |
 | `background.aboveYoke` | on a round yoke without borders: `same`, `borders`, `stripes`, `plain` |
+| `texture.yoke` | `{"type"}`, only for a round yoke. Simple and lace textures, not cables. It goes on the rounds in one colour, so leave room between or above the borders |
 | `texture.front`, `back`, `sleeve` | `{"type", "place", "count", "between", "height"}`. Vest, mittens, socks, cushion have `front` and `back`; hat, scarf, blanket only `front` |
-| texture `type` | `none`, `seed`, `rib`, `moss`, `basket`, `pdia` (purl diamonds), cables `cab4`, `cab6`, `cab8`, `horse`, lace `eye`, `vlace`, `leaf`, `zlace`, cables with lace `cabo`, `caboo`, `cabvine`, `cableaf`, `cabedge`, `cabpoint` |
+| texture `type` | `none`, `seed`, `rib`, `moss`, `basket`, `pdia` (purl diamonds), cables `cab4`, `cab6`, `cab8`, `horse`, lace `eye`, `vlace`, `leaf`, `zlace`, `own` (see `texture.drawing`), cables with lace `cabo`, `caboo`, `cabvine`, `cableaf`, `cabedge`, `cabpoint` |
+| `texture.drawing` | the lace for type `own`: rows from the top, all with the same even width, 4 to 20 signs, up to 16 rows. `.` knit, `-` purl, `o` hole. Each row is two rounds, with the holes in the first. Every hole needs a stitch of its own right beside it, where the app puts the decrease |
 | texture `place` | `all`, `middle`, `even`, `opening` (front of a cardigan), `edges` (scarf, blanket, cushion) |
 | `count`, `between` | how many, 1–20, and stitches between them, 0–20 |
 | texture `height` | `full`, `lower`, `upper` |
