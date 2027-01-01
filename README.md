@@ -3,6 +3,7 @@
 A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt, vest, cardigan, hat, mittens, socks, scarf, blanket or cushion, see it at once, and get stitch charts, knitting instructions and yarn estimates.
 
 - Ready-made examples and colour combinations for every project
+- Leftover yarn: write down what you have, and get designs it is enough for, ready to open and change. The extra for uncertainty is yours to set
 - Yarn in metres per 50 g and needle size set the gauge, and with it the size of borders and motifs
 - Pictures: your own or one of 41 drawings in four groups, as a square, a circle or without background
 - Names and short texts in six typefaces, on the front, the back or both
