@@ -1,6 +1,6 @@
 # Strikkeverksted / Knitting workshop
 
-A knitting pattern designer in Norwegian and English. Design a sweater, vest, cardigan, hat, mittens, scarf, blanket or cushion, see it at once, and get stitch charts, knitting instructions and yarn estimates.
+A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt, vest, cardigan, hat, mittens, scarf, blanket or cushion, see it at once, and get stitch charts, knitting instructions and yarn estimates.
 
 - Ready-made examples and colour combinations for every project
 - Pictures: your own or a sample, as a square, a circle or without background
