@@ -9,6 +9,7 @@ A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt,
 - Borders stacked row by row: patterns, own drawings, plain rows, text or pictures
 - Knit and purl textures, cables and lace, placed where they are usually knitted or where you choose
 - Round yoke, raglan, set-in sleeves or straight shoulders
+- Socks with four heels and three toes, mittens with two thumbs and two tips
 - Body knitted in one piece in the round, from the bottom up, or from the top down for round yoke, raglan, hats and socks
 - Charts in colour or with symbols, and a PDF to print
 - Pictures stay on your device
