@@ -8,7 +8,7 @@ A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt,
 - Yarn in metres per 50 g and needle size set the gauge, and with it the size of borders and motifs
 - Pictures: your own or one of 41 drawings in four groups, as a square, a circle or without background
 - Names and short texts in six typefaces, on the front, the back or both
-- Borders stacked row by row: patterns, own drawings, plain rows, text or pictures, with a place and borders of their own for the sleeves
+- Borders stacked row by row: patterns, own drawings, plain rows, text or pictures, the same or different at the top and bottom, with a place and borders of their own for the sleeves
 - Knit and purl textures, cables, lace, and cables with lace, placed where they are usually knitted or where you choose
 - Round yoke, raglan, set-in sleeves or straight shoulders
 - Edges with their own kind and height for hem, sleeves and neck, and a neck opening as wide and deep as you like

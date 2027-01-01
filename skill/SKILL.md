@@ -113,6 +113,8 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 | `borders.place` | sweater, tshirt, cardigan: `top`, `bottom`, `both`, `all`, `none` (only the sleeves); vest: the same without `none`; hat, mittens, socks: `bottom`, `all`; scarf, blanket, cushion: `bottom`, `both`, `all` |
 | `borders.repeat` | true repeats the stack to the top |
 | `borders.list` | up to 60 borders, lowest first |
+| `borders.bottom` | only with `place`: `both`. `own`: true uses the `list` in here at the bottom, and `borders.list` at the top. Without it both ends get `borders.list` |
+| `borders.top` | scarf, blanket, cushion with `borders.bottom`: `mirrored` (upside down, first border next to the edge) or `upright` |
 | `borders.sleeves` | `place`: `as-body`, `none`, `bottom`, `top`, `both`, `all`; `own`: true uses the `list` in here instead of the one for the body |
 
 Each border:
