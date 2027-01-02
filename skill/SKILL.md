@@ -71,7 +71,7 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 | `size`, mittens | `c4` (3 to 5 years), `c8` (6 to 9 years), `S` (hand 17–18 cm around), `M` (19–20), `L` (21–22), `XL` (23–24) |
 | `size`, socks | `"20"` (20–22), `"24"`, `"28"`, `"32"`, `"35"`, `"38"`, `"41"`, `"44"`, `"47"` (47–49), European shoe sizes, as text |
 | `size`, scarf, blanket, cushion, bag | `{"width": 8–200, "length": 8–220}` in cm |
-| `measurements`, garments | cm, of the finished garment: `chest` 40–170, `bodyToUnderarm` 12–70, `sleeveToUnderarm` 4–65 |
+| `measurements`, garments | cm, of the finished garment: `chest` 40–170, `bodyToUnderarm` 12–70, `sleeveToUnderarm` 4–65. Also, only when they differ from the usual for the size: `yokeDepth` 8–45 (from the underarm up to the neck or shoulder, for every shape), `upperArm` 10–80 and `wrist` 8–50 (both all the way around), and `narrowerAtWaist` 0–30 (how much narrower the waist is, all the way around). The app keeps `upperArm` within what the rows allow |
 | `measurements`, hat | cm: `around` 30–70, `height` 14–35 |
 | `measurements`, mittens | cm: `around` 11–32, `length` 9–30 |
 | `measurements`, socks | cm: `around` 10–36, `foot` 9–36, `leg` 5–45 |
@@ -98,12 +98,14 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 | `garment.neck` | `round`, `v-neck`, `high` |
 | `garment.neckWider`, `neckDeeper` | cm more, or less when negative, than usual. Usual: 0 |
 | `garment.decreases` | raglan only: `paired`, `centred` |
+| `garment.decreaseRounds` | round yoke only: a list of up to 12 round numbers where stitches are decreased, counted from the underarm, such as `[22, 31, 41, 51]`. Leave it out to place them automatically. One that falls inside a border waits until the border is done |
+| `garment.opening` | an opening at the front of the neck: `{"type": "zip", "length": 14}`. `type`: `none`, `zip`, `split`; `length` 5–40 cm down from the neck. A zip with neck `high` is a quarter zip. Not for cardigan or v-neck |
 | `knit.technique` | `stranded`, `intarsia` (usual with a picture) |
 | `knit.how` | `round`, `flat`. Not for hat, mittens, socks |
 | `knit.direction` | `bottom-up`, `top-down`. Hat, and yoke or raglan knitted in the round |
 | `edges.hem`, `edges.sleeve`, `edges.neck` | `{"type": ..., "height": cm}`. Garments have all three; hat, mittens, socks, blanket and bag only `hem` (on a bag it is the opening at the top); scarf and cushion none |
 | edge `type` | `rib2x2`, `rib1x1`, `twisted-rib`, `folded-rib`, `garter`, `rolled`, `folded-hem`, `picot`, `i-cord`. Blanket and bag: `garter`, `i-cord` |
-| `buttonBand`, cardigan | `type`: `ribbing`, `garter`, `double`, `sewn-on`, `in-one-piece`, `i-cord`; `width` 1.5–6 cm; `buttons` 2–15; `buttonholes`: `yarn-over`, `two-rows`, `one-row` |
+| `buttonBand`, cardigan | `type`: `ribbing`, `garter`, `double`, `sewn-on`, `in-one-piece`, `i-cord`, `zip` (a full zip, without buttons); `width` 1.5–6 cm; `buttons` 2–15; `buttonholes`: `yarn-over`, `two-rows`, `one-row` |
 | `sock` | `heel`: `flap`, `strong-flap`, `short-rows`, `added-later`; `toe`: `wedge`, `star`, `round`; `heelToeYarn` |
 | `mitten` | `thumb`: `gusset`, `straight`; `tip`: `pointed`, `round` |
 | `hat` | `pompom`: true or false |
@@ -129,7 +131,7 @@ Each border:
 | `plain` | `ground`, `rows` 1–40. Use these for stripes |
 | `text` | `text` up to 30 characters, `letters`: `small`, `medium`, `large`, `yarn`, `ground`, `plainAbove` |
 | `picture` | the picture from `picture`, `rows` 8–60, `ground`, `plainAbove` |
-| `own` | `drawing`: 1 to 30 lines of exactly 12 signs, `.` for the ground or a yarn number 1–6. Repeats every 12 stitches. Also `yarn`, `ground`, `plainAbove` |
+| `own` | `drawing`: 1 to 48 lines, all with the same number of signs, 4 to 48: `.` for the ground or a yarn number 1–6. The number of signs is the repeat, so 8 signs repeat every 8 stitches. Each border can have its own. On a round yoke the stitch count is adjusted to every repeat. On the body 12 and other small numbers that divide the stitch count come out even; otherwise the app says that the pattern breaks at the side. Also `yarn`, `ground`, `plainAbove` |
 
 `side` may be `front`, `back` or `both`.
 
