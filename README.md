@@ -3,7 +3,7 @@
 A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt, vest, cardigan, hat, mittens, socks, scarf, blanket, cushion or bag, see it at once, and get stitch charts, knitting instructions and yarn estimates.
 
 - Ready-made examples for every project
-- A gallery of 109 sweaters and cardigans, 30 hats, 30 pairs of mittens and 30 pairs of socks, with a name and an id each, from traditional ones to less traditional ones. See them in other colours, or see a sweater as a T-shirt, cardigan, vest, hat, mittens, socks, scarf, blanket, cushion or bag, make variations, mark the ones you like, and open them in your own size
+- A gallery of 108 sweaters and cardigans, 28 hats, 30 pairs of mittens and 29 pairs of socks, with a name and an id each, from traditional ones to less traditional ones. See them in other colours, or see a sweater as a T-shirt, cardigan, vest, hat, mittens, socks, scarf, blanket, cushion or bag, make variations, mark the ones you like, and open them in your own size
 - Auto suggests new designs: variations of the gallery, yokes built the traditional way, and now and then something else entirely. It leans towards what you have marked, which is kept on your own device only
 - 72 colour combinations in nine themes such as Christmas, summer and autumn, and a palette of 64 calm yarn shades
 - Leftover yarn: write down what you have, and get designs it is enough for, ready to open and change. The extra for uncertainty is yours to set
