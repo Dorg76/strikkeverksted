@@ -106,10 +106,12 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 | `edges.hem`, `edges.sleeve`, `edges.neck` | `{"type": ..., "height": cm}`. Garments have all three; hat, mittens, socks, blanket and bag only `hem` (on a bag it is the opening at the top); scarf and cushion none |
 | edge `type` | `rib2x2`, `rib1x1`, `twisted-rib`, `folded-rib`, `garter`, `rolled`, `folded-hem`, `picot`, `i-cord`. Blanket and bag: `garter`, `i-cord` |
 | `buttonBand`, cardigan | `type`: `ribbing`, `garter`, `double`, `sewn-on`, `in-one-piece`, `i-cord`, `zip` (a full zip, without buttons); `width` 1.5–6 cm; `buttons` 2–15; `buttonholes`: `yarn-over`, `two-rows`, `one-row` |
-| `sock` | `heel`: `flap`, `strong-flap`, `short-rows`, `added-later`; `toe`: `wedge`, `star`, `round`; `heelToeYarn` |
-| `mitten` | `thumb`: `gusset`, `straight`; `tip`: `pointed`, `round` |
-| `hat` | `pompom`: true or false |
+| `sock` | `heel`: `flap`, `strong-flap`, `short-rows`, `added-later`; `toe`: `wedge`, `star`, `round`; `heelToeYarn`; `sole`: a small pattern under the foot; `sideStripe`: a stripe along the foot; `accentBorders`: true repeats the small border above the heel and before the toe |
+| `mitten` | `thumb`: `gusset`, `straight`; `tip`: `pointed`, `round`; `palm`: a small pattern in the palm; `sideStripe`: a stripe up both sides to the tip; `patternedThumb`: true or false |
+| `hat` | `pompom`: true or false; `crown`: `same`, `snow`, `rays`, `sun`, `lice` |
 | `bag` | `handles`: `two`, `shoulder-strap`, `none`; `handleType`: `garter`, `i-cord`; `handleLength` 20–150 cm, `handleWidth` 2–8 cm (garter); `baseDepth` 0–20 cm, 0 is a flat bag |
+
+The small patterns for `palm` and `sole` are `same` (as the rest), `lice`, `seed`, `check`, `net`, `rose`, `cross` and `pin`. `sideStripe` is `none`, `line`, `dots` or `wide`. They need two yarns or more. Traditional mittens have one or two large stars or figures on the back of the hand, a small pattern in the palm and on the thumb, and a line up the sides to a pointed tip. With `palm` or `sole` set, an own border wider than 11 stitches is shown once, in the middle of the back of the hand or the front of the leg, so keep it narrower than the hand: 18 to 20 stitches fit an adult mitten in yarn of about 100 m per 50 g.
 
 ### Borders
 
@@ -179,7 +181,7 @@ Border names:
 | Field | Meaning |
 |---|---|
 | `name` | The name of the design, at most 60 characters. Shown as the heading and used for the file name. Without it the page makes one from the contents |
-| `id` | A unique id to refer to the design by: letters, digits, `-` and `_`, at most 40. The gallery uses `SV-001` and up, variations of a gallery design `SV-001-7KQ2`, the same design as another garment `SV-001-VOTTER`, projects made on the page `P-` and six characters. Leave it out in a new file, and the page makes one |
+| `id` | A unique id to refer to the design by: letters, digits, `-` and `_`, at most 40. The gallery uses `SV-001` and up for sweaters, `LU-` for hats, `VO-` for mittens and `SO-` for socks, variations of a gallery design `SV-001-7KQ2`, the same design as another garment `SV-001-VOTTER`, projects made on the page `P-` and six characters. Leave it out in a new file, and the page makes one |
 | `basedOn` | The id of the design this one was made from |
 
 When you change a design from the gallery, remove `id` and put the old one in `basedOn`. When you only correct a person's own project, keep its `id`.

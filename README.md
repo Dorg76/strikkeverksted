@@ -3,7 +3,7 @@
 A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt, vest, cardigan, hat, mittens, socks, scarf, blanket, cushion or bag, see it at once, and get stitch charts, knitting instructions and yarn estimates.
 
 - Ready-made examples for every project
-- A gallery of 109 sweaters and cardigans with a name and an id each, from round yokes to less traditional ones. See them in other colours, or as a T-shirt, cardigan, vest, hat, mittens, socks, scarf, blanket, cushion or bag, make variations, mark the ones you like, and open them in your own size
+- A gallery of 109 sweaters and cardigans, 30 hats, 30 pairs of mittens and 30 pairs of socks, with a name and an id each, from traditional ones to less traditional ones. See them in other colours, or see a sweater as a T-shirt, cardigan, vest, hat, mittens, socks, scarf, blanket, cushion or bag, make variations, mark the ones you like, and open them in your own size
 - Auto suggests new designs: variations of the gallery, yokes built the traditional way, and now and then something else entirely. It leans towards what you have marked, which is kept on your own device only
 - 72 colour combinations in nine themes such as Christmas, summer and autumn, and a palette of 64 calm yarn shades
 - Leftover yarn: write down what you have, and get designs it is enough for, ready to open and change. The extra for uncertainty is yours to set
@@ -17,6 +17,7 @@ A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt,
 - Edges with their own kind and height for hem, sleeves and neck, and a neck opening as wide and deep as you like
 - Cardigans with six kinds of button bands and three kinds of buttonholes, explained step by step
 - Socks with four heels and three toes, mittens with two thumbs and two tips
+- Mittens with their own pattern in the palm, a line up the sides and a patterned thumb, socks with their own sole, and hats with a patterned top
 - Sizes for women, men and children by body chest, with your own chest measurement and a fit from 10 cm narrower to 10 cm wider than the body
 - Bags with two handles or a shoulder strap, flat or with a base, and instructions for a lining
 - Body knitted in one piece in the round, from the bottom up, or from the top down for round yoke, raglan, hats and socks
