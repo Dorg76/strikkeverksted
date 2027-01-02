@@ -55,7 +55,7 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 - **Two colours in a row at most** is easiest to knit. More is allowed, but harder.
 - A border pattern needs a `yarn` that stands out from its `ground`, and the whole stack has to fit: if the page says it is too high, remove borders or choose a smaller `place`.
 - `background` and `texture` do not go together. Texture shows best with one light yarn.
-- Changing `project`: also remove `size`, `measurements`, `garment`, `edges`, `sock`, `mitten`, `hat`, `buttonBand`, `texture` and `borders.place`, then add what the new project needs.
+- Changing `project`: also remove `size`, `measurements`, `garment`, `edges`, `sock`, `mitten`, `hat`, `bag`, `buttonBand`, `texture` and `borders.place`, then add what the new project needs.
 
 ## Fields
 
@@ -63,14 +63,14 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 
 | Field | Values |
 | --- | --- |
-| `project` | `sweater`, `tshirt`, `cardigan`, `vest`, `hat`, `mittens`, `socks`, `scarf`, `blanket`, `cushion` |
+| `project` | `sweater`, `tshirt`, `cardigan`, `vest`, `hat`, `mittens`, `socks`, `scarf`, `blanket`, `cushion`, `bag` |
 | `size`, sweater, tshirt, cardigan, vest | `woman XS`, `woman S`, `woman M`, `woman L`, `woman XL`, `woman XXL` (body chest 82, 88, 94, 100, 108, 118 cm), `man S`, `man M`, `man L`, `man XL`, `man XXL` (92, 100, 108, 116, 124 cm), `child 2`, `child 4`, `child 6`, `child 8`, `child 10`, `child 12` (years) |
 | `bodyChest`, garments | the person's own chest in cm, 45–160, when it is not the one of the size. Choose the size nearest to it |
 | `fit`, garments | `tight` (5 cm less than the body), `normal` (as the body), `loose` (5 cm more), `roomy` (10 cm more). `normal` when left out |
 | `size`, hat | `baby`, `child`, `S` (head 52–54 cm), `M` (55–57), `L` (58–61) |
 | `size`, mittens | `c4` (3 to 5 years), `c8` (6 to 9 years), `S` (hand 17–18 cm around), `M` (19–20), `L` (21–22), `XL` (23–24) |
 | `size`, socks | `"20"` (20–22), `"24"`, `"28"`, `"32"`, `"35"`, `"38"`, `"41"`, `"44"`, `"47"` (47–49), European shoe sizes, as text |
-| `size`, scarf, blanket, cushion | `{"width": 8–200, "length": 8–220}` in cm |
+| `size`, scarf, blanket, cushion, bag | `{"width": 8–200, "length": 8–220}` in cm |
 | `measurements`, garments | cm, of the finished garment: `chest` 40–170, `bodyToUnderarm` 12–70, `sleeveToUnderarm` 4–65 |
 | `measurements`, hat | cm: `around` 30–70, `height` 14–35 |
 | `measurements`, mittens | cm: `around` 11–32, `length` 9–30 |
@@ -101,23 +101,24 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 | `knit.technique` | `stranded`, `intarsia` (usual with a picture) |
 | `knit.how` | `round`, `flat`. Not for hat, mittens, socks |
 | `knit.direction` | `bottom-up`, `top-down`. Hat, and yoke or raglan knitted in the round |
-| `edges.hem`, `edges.sleeve`, `edges.neck` | `{"type": ..., "height": cm}`. Garments have all three; hat, mittens, socks and blanket only `hem`; scarf and cushion none |
-| edge `type` | `rib2x2`, `rib1x1`, `twisted-rib`, `folded-rib`, `garter`, `rolled`, `folded-hem`, `picot`, `i-cord`. Blanket: `garter`, `i-cord` |
+| `edges.hem`, `edges.sleeve`, `edges.neck` | `{"type": ..., "height": cm}`. Garments have all three; hat, mittens, socks, blanket and bag only `hem` (on a bag it is the opening at the top); scarf and cushion none |
+| edge `type` | `rib2x2`, `rib1x1`, `twisted-rib`, `folded-rib`, `garter`, `rolled`, `folded-hem`, `picot`, `i-cord`. Blanket and bag: `garter`, `i-cord` |
 | `buttonBand`, cardigan | `type`: `ribbing`, `garter`, `double`, `sewn-on`, `in-one-piece`, `i-cord`; `width` 1.5–6 cm; `buttons` 2–15; `buttonholes`: `yarn-over`, `two-rows`, `one-row` |
 | `sock` | `heel`: `flap`, `strong-flap`, `short-rows`, `added-later`; `toe`: `wedge`, `star`, `round`; `heelToeYarn` |
 | `mitten` | `thumb`: `gusset`, `straight`; `tip`: `pointed`, `round` |
 | `hat` | `pompom`: true or false |
+| `bag` | `handles`: `two`, `shoulder-strap`, `none`; `handleType`: `garter`, `i-cord`; `handleLength` 20–150 cm, `handleWidth` 2–8 cm (garter); `baseDepth` 0–20 cm, 0 is a flat bag |
 
 ### Borders
 
 | Field | Values |
 | --- | --- |
 | `borders.on` | true or false |
-| `borders.place` | sweater, tshirt, cardigan: `top`, `bottom`, `both`, `all`, `none` (only the sleeves); vest: the same without `none`; hat, mittens, socks: `bottom`, `all`; scarf, blanket, cushion: `bottom`, `both`, `all` |
+| `borders.place` | sweater, tshirt, cardigan: `top`, `bottom`, `both`, `all`, `none` (only the sleeves); vest: the same without `none`; hat, mittens, socks: `bottom`, `all`; scarf, blanket, cushion, bag: `bottom`, `both`, `all` |
 | `borders.repeat` | true repeats the stack to the top |
 | `borders.list` | up to 60 borders, lowest first |
 | `borders.bottom` | only with `place`: `both`. `own`: true uses the `list` in here at the bottom, and `borders.list` at the top. Without it both ends get `borders.list` |
-| `borders.top` | scarf, blanket, cushion with `borders.bottom`: `mirrored` (upside down, first border next to the edge) or `upright` |
+| `borders.top` | scarf, blanket, cushion, bag with `borders.bottom`: `mirrored` (upside down, first border next to the edge) or `upright` |
 | `borders.sleeves` | `place`: `as-body`, `none`, `bottom`, `top`, `both`, `all`; `own`: true uses the `list` in here instead of the one for the body |
 
 Each border:
