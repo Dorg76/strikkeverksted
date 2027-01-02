@@ -2396,7 +2396,7 @@ function don(P,auto){const s=quiet(()=>{wear_(P);return{...copy(S),rim:Object.fr
  S.gid=P.id||null;S.nm=P.name||null;S.gb=P.basedOn||null;piece=0;zoom=1;view='prev';turnedView=false;bandOpen=-1;borAt='body';
  /* a smaller size has a lower yoke: leave out borders at the top until the rest fits */
  if(S.bo==='on'&&S.bp!=='full'&&S.bp!=='none')for(let i=0;i<8&&S.bands.length>1&&restCompute()&&(R.skip||R.tall);i++)S.bands.pop();
- show();run();renderTex();S.gs=exSig();S.ex=auto?'auto':null;S.exs=auto?S.gs:null;heads();save()}
+ show();run();renderTex();S.gs=exSig();info();S.ex=auto?'auto':null;S.exs=auto?S.gs:null;heads();save()}
 /* does the design come out in the size, gauge and measurements that are chosen now? */
 const fitsNow=P=>quiet(()=>{const q=copy(S);wear_(P);const s=S;S={...q,...Object.fromEntries(LOOK.map(k=>[k,s[k]])),have:null,ped:null};over={};return restCompute()&&!R.skip&&!R.tall&&!R.brk?.length});
 /* ---------- Auto for sweaters, cardigans and T-shirts: often built as real ones are, now and then something else entirely ---------- */
@@ -2534,7 +2534,7 @@ async function openProject(P,keep=true){if(!P||typeof P!=='object'||Array.isArra
  const{notes,pic}=projectIn(P);if(P.version>1)notes.unshift(tr('The file is from a newer version of this page. Reload the page if something is missing','Filen er fra en nyere utgave av siden. Last siden på nytt hvis noe mangler'));
  let got=false;if(pic.data)try{await load(pic.data,pic.crop);got=true}catch{notes.push(tr('The picture in the file could not be opened','Bildet i filen kunne ikke åpnes'))}
  if(!got){pick(S.smp);if(pic.own){if(S.pic!=='no'||picBand())notes.push(tr('The picture is not included, so it is left out. Choose it again under Picture','Bildet følger ikke med, så det er utelatt. Velg det på nytt under Bilde'));S.pic='no';for(const k of['bands','ab'])S[k]=S[k].filter(b=>b.p!=='pic');pic.ped=null}else if(pic.crop){crop=pic.crop;box()}}
- if(pic.ped)S.ped={sig:picSig(),...pic.ped};view='prev';piece=0;zoom=1;turnedView=false;bandOpen=-1;boxOpen=-1;borAt='body';show();if(S.nm){const l=S.lang,n=S.nm;S.nm=null;for(S.lang of['en','no'])if(title()===n)S.nm='';S.lang=l;S.nm=S.nm===''?null:n}run();renderTex();S.gs=exSig();fromGal=false;
+ if(pic.ped)S.ped={sig:picSig(),...pic.ped};view='prev';piece=0;zoom=1;turnedView=false;bandOpen=-1;boxOpen=-1;borAt='body';show();if(S.nm){const l=S.lang,n=S.nm;S.nm=null;for(S.lang of['en','no'])if(title()===n)S.nm='';S.lang=l;S.nm=S.nm===''?null:n}run();renderTex();S.gs=exSig();info();fromGal=false;
  opened=tr('Opened: ','Åpnet: ')+title()+'.'+(notes.length?' '+tr('Corrected: ','Rettet: ')+notes.slice(0,6).join('. ')+'.'+(notes.length>6?tr(` And ${notes.length-6} more.`,` Og ${notes.length-6} til.`):''):'');return notes}
 async function openFile(f){const no=t=>{opened=t;goTo('');restBar()};if(f.size>12e6)return no(tr('The file is too large to be a project.','Filen er for stor til å være et prosjekt.'));
  let P;try{P=JSON.parse((await f.text()).replace(/^\ufeff/,''))}catch{return no(tr('The file could not be read. It is not valid JSON.','Filen kunne ikke leses. Den er ikke gyldig JSON.'))}
