@@ -4,6 +4,7 @@ A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt,
 
 - Ready-made examples for every project
 - A gallery of 108 sweaters and cardigans, 28 hats, 30 pairs of mittens and 29 pairs of socks, with a name and an id each, from traditional ones to less traditional ones. See them in other colours, or see a sweater as a T-shirt, cardigan, vest, hat, mittens, socks, scarf, blanket, cushion or bag, make variations, mark the ones you like, and open them in your own size
+- A short text about the thought behind every gallery design, and a description of how the garment is made that follows your choices, on the page and in the PDF
 - Auto suggests new designs: variations of the gallery, yokes built the traditional way, and now and then something else entirely. It leans towards what you have marked, which is kept on your own device only
 - 72 colour combinations in nine themes such as Christmas, summer and autumn, and a palette of 64 calm yarn shades
 - Leftover yarn: write down what you have, and get designs it is enough for, ready to open and change. The extra for uncertainty is yours to set
@@ -30,7 +31,7 @@ A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt,
 
 Use it online: https://dorg76.github.io/strikkeverksted/
 
-The whole app is one file with no build step: open `index.html` in a browser.
+The whole app is one file with no build step: open `index.html` in a browser. The pictures of people wearing the garments lie in `modell` and are made with AI. Without that folder the page shows the drawn garments instead.
 
 Saving as PDF needs an internet connection, because the PDF library is loaded when you press the button.
 
