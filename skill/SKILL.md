@@ -66,7 +66,7 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 | `project` | `sweater`, `tshirt`, `cardigan`, `vest`, `hat`, `mittens`, `socks`, `scarf`, `blanket`, `cushion`, `bag` |
 | `size`, sweater, tshirt, cardigan, vest | `woman XS`, `woman S`, `woman M`, `woman L`, `woman XL`, `woman XXL` (body chest 82, 88, 94, 100, 108, 118 cm), `man S`, `man M`, `man L`, `man XL`, `man XXL` (92, 100, 108, 116, 124 cm), `child 2`, `child 4`, `child 6`, `child 8`, `child 10`, `child 12` (years) |
 | `bodyChest`, garments | the person's own chest in cm, 45–160, when it is not the one of the size. Choose the size nearest to it |
-| `fit`, garments | `tight` (5 cm less than the body), `normal` (as the body), `loose` (5 cm more), `roomy` (10 cm more). `normal` when left out |
+| `fit`, garments | a whole number of cm from -10 to 10: how much wider than the body the garment is, or narrower when negative. 0 when left out. Older files have `tight` (-5), `normal` (0), `loose` (5) or `roomy` (10), which also work |
 | `size`, hat | `baby`, `child`, `S` (head 52–54 cm), `M` (55–57), `L` (58–61) |
 | `size`, mittens | `c4` (3 to 5 years), `c8` (6 to 9 years), `S` (hand 17–18 cm around), `M` (19–20), `L` (21–22), `XL` (23–24) |
 | `size`, socks | `"20"` (20–22), `"24"`, `"28"`, `"32"`, `"35"`, `"38"`, `"41"`, `"44"`, `"47"` (47–49), European shoe sizes, as text |

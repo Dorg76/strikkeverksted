@@ -14,7 +14,7 @@ A knitting pattern designer in Norwegian and English. Design a sweater, T-shirt,
 - Edges with their own kind and height for hem, sleeves and neck, and a neck opening as wide and deep as you like
 - Cardigans with six kinds of button bands and three kinds of buttonholes, explained step by step
 - Socks with four heels and three toes, mittens with two thumbs and two tips
-- Sizes for women, men and children by body chest, with your own chest measurement and four fits
+- Sizes for women, men and children by body chest, with your own chest measurement and a fit from 10 cm narrower to 10 cm wider than the body
 - Bags with two handles or a shoulder strap, flat or with a base, and instructions for a lining
 - Body knitted in one piece in the round, from the bottom up, or from the top down for round yoke, raglan, hats and socks
 - Charts in colour or with symbols, and a PDF to print
