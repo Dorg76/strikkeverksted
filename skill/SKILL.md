@@ -27,7 +27,7 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 ```json
 {
  "format": "strikkeverksted", "version": 1,
- "project": "sweater", "size": "L",
+ "project": "sweater", "size": "woman L",
  "yarn": {"metresPer50g": 100},
  "colours": ["#28543f", "#17211b", "#ecdcc3", "#c48a4a"],
  "garment": {"shape": "yoke", "neck": "round"},
@@ -50,6 +50,7 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 - **Yarn numbers start at 1** and point into `colours`. Yarn 1 is the main yarn. With `n` colours, use 1 to `n`.
 - **Changing size:** change `size` and remove `measurements`, otherwise the old measurements stay. `measurements` is only in the file when they differ from the standard ones.
 - **Changing yarn thickness:** change `yarn.metresPer50g` and remove `yarn.needle` and `yarn.gauge`, unless the person has knitted a swatch. They are only in the file when they differ from the usual ones.
+- **Older files** have garment sizes without woman, man or child (`4 years`, `8 years`, `XS` to `XXL`), and hats and mittens in `XS`, `XL` and `XXL`. They still open with the measurements they were made with. Use the new sizes in new files.
 - **The first border in a list is the lowest one.** In `drawing` the first line is the top row.
 - **Two colours in a row at most** is easiest to knit. More is allowed, but harder.
 - A border pattern needs a `yarn` that stands out from its `ground`, and the whole stack has to fit: if the page says it is too high, remove borders or choose a smaller `place`.
@@ -63,12 +64,14 @@ The page checks everything. Numbers outside the limits are moved inside them, un
 | Field | Values |
 | --- | --- |
 | `project` | `sweater`, `tshirt`, `cardigan`, `vest`, `hat`, `mittens`, `socks`, `scarf`, `blanket`, `cushion` |
-| `size`, sweater, tshirt, cardigan, vest | `4 years`, `8 years`, `XS`, `S`, `M`, `L`, `XL`, `XXL` |
-| `size`, hat | `baby`, `child`, `XS`, `S`, `M`, `L`, `XL`, `XXL` |
-| `size`, mittens | `c4` (3 to 5 years), `c8` (6 to 9 years), `XS`, `S`, `M`, `L`, `XL`, `XXL` |
+| `size`, sweater, tshirt, cardigan, vest | `woman XS`, `woman S`, `woman M`, `woman L`, `woman XL`, `woman XXL` (body chest 82, 88, 94, 100, 108, 118 cm), `man S`, `man M`, `man L`, `man XL`, `man XXL` (92, 100, 108, 116, 124 cm), `child 2`, `child 4`, `child 6`, `child 8`, `child 10`, `child 12` (years) |
+| `bodyChest`, garments | the person's own chest in cm, 45–160, when it is not the one of the size. Choose the size nearest to it |
+| `fit`, garments | `tight` (5 cm less than the body), `normal` (as the body), `loose` (5 cm more), `roomy` (10 cm more). `normal` when left out |
+| `size`, hat | `baby`, `child`, `S` (head 52–54 cm), `M` (55–57), `L` (58–61) |
+| `size`, mittens | `c4` (3 to 5 years), `c8` (6 to 9 years), `S` (hand 17–18 cm around), `M` (19–20), `L` (21–22), `XL` (23–24) |
 | `size`, socks | `"20"` (20–22), `"24"`, `"28"`, `"32"`, `"35"`, `"38"`, `"41"`, `"44"`, `"47"` (47–49), European shoe sizes, as text |
 | `size`, scarf, blanket, cushion | `{"width": 8–200, "length": 8–220}` in cm |
-| `measurements`, garments | cm: `chest` 50–170, `bodyToUnderarm` 12–70, `sleeveToUnderarm` 4–65 |
+| `measurements`, garments | cm, of the finished garment: `chest` 40–170, `bodyToUnderarm` 12–70, `sleeveToUnderarm` 4–65 |
 | `measurements`, hat | cm: `around` 30–70, `height` 14–35 |
 | `measurements`, mittens | cm: `around` 11–32, `length` 9–30 |
 | `measurements`, socks | cm: `around` 10–36, `foot` 9–36, `leg` 5–45 |
