@@ -179,7 +179,7 @@ Border names:
 | Field | Meaning |
 |---|---|
 | `name` | The name of the design, at most 60 characters. Shown as the heading and used for the file name. Without it the page makes one from the contents |
-| `id` | A unique id to refer to the design by: letters, digits, `-` and `_`, at most 40. The gallery uses `SV-001` and up, variations of a gallery design `SV-001-7KQ2`, projects made on the page `P-` and six characters. Leave it out in a new file, and the page makes one |
+| `id` | A unique id to refer to the design by: letters, digits, `-` and `_`, at most 40. The gallery uses `SV-001` and up, variations of a gallery design `SV-001-7KQ2`, the same design as another garment `SV-001-VOTTER`, projects made on the page `P-` and six characters. Leave it out in a new file, and the page makes one |
 | `basedOn` | The id of the design this one was made from |
 
 When you change a design from the gallery, remove `id` and put the old one in `basedOn`. When you only correct a person's own project, keep its `id`.
